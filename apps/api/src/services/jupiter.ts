@@ -63,6 +63,7 @@ export interface JupiterQuoteParams {
   readonly outputMint: string;
   readonly amountRaw: bigint | string;
   readonly slippageBps?: number;
+  readonly bypassCache?: boolean;
 }
 
 export interface JupiterBuildSwapParams {
@@ -322,6 +323,9 @@ export class JupiterClient extends Context.Service<JupiterClient, JupiterClientS
         const amountStr =
           typeof params.amountRaw === "bigint" ? params.amountRaw.toString() : params.amountRaw;
         const slippageBps = params.slippageBps ?? DEFAULT_SLIPPAGE_BPS;
+        if (params.bypassCache === true) {
+          return fetchQuoteUncached(params.inputMint, params.outputMint, amountStr, slippageBps);
+        }
         const cacheKey = `${params.inputMint}|${params.outputMint}|${amountStr}|${slippageBps}`;
         return Cache.get(quoteCache, cacheKey);
       };

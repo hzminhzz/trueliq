@@ -58,6 +58,7 @@ import {
 } from "./services/coingecko.ts";
 import { JupiterClient, type JupiterQuoteResponse } from "./services/jupiter.ts";
 import {
+  sanitizeRpcJsonValue,
   SolanaRpcClient,
   type MintAudit,
   type SolBalanceResult,
@@ -1727,6 +1728,7 @@ export const V1GroupLive = HttpApiBuilder.group(TrueLiqApi, "v1", (handlers) =>
                 inputMint: leg.inputMint,
                 outputMint: leg.outputMint,
                 amountRaw: leg.inputAmountRaw,
+                bypassCache: true,
               })
               .pipe(
                 Effect.mapError((err) =>
@@ -1788,7 +1790,7 @@ export const V1GroupLive = HttpApiBuilder.group(TrueLiqApi, "v1", (handlers) =>
             lastValidBlockHeight: swap.lastValidBlockHeight,
             destAta: sim.destAta,
             destTokenProgram: sim.destTokenProgram,
-            err: sim.err,
+            err: sanitizeRpcJsonValue(sim.err),
             unitsConsumed: sim.unitsConsumed,
             postTokenBalancesReturned: sim.postTokenBalancesReturned,
             destAtaDeltaRaw: sim.destAtaDeltaRaw.toString(),

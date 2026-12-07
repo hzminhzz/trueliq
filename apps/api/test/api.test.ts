@@ -23,6 +23,7 @@ import {
   type JupiterQuoteResponse,
 } from "../src/services/jupiter.ts";
 import {
+  sanitizeRpcJsonValue,
   SolanaRpcClient,
   SolanaSignatureVerificationError,
   type MintAudit,
@@ -78,6 +79,7 @@ interface MockHarnessOptions {
     readonly windowMs?: number;
   };
   readonly simFailLegIndex?: number;
+  readonly simFailErr?: unknown;
 }
 
 function createTestHarness(options?: MockHarnessOptions) {
@@ -265,7 +267,9 @@ function createTestHarness(options?: MockHarnessOptions) {
       return Effect.succeed({
         destAta: "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
         destTokenProgram: params.outputTokenProgram,
-        err: shouldFail ? { InstructionError: [0, { Custom: 6001 }] } : null,
+        err: shouldFail
+          ? (options?.simFailErr ?? { InstructionError: [0, { Custom: 6001 }] })
+          : null,
         unitsConsumed: 142_500,
         postTokenBalancesReturned: true,
         destAtaDeltaRaw: shouldFail ? 0n : 5_000_000_000n,
@@ -878,6 +882,55 @@ describe("TrueLiq API integration suite", () => {
     );
     expect(refreshedSimRes.status).toBe(200);
     expect(okHarness.getStats().jupiterQuoteCalls).toBe(quotesBeforeSim + plan2.legs.length);
+  });
+
+  it("POST /v1/rebalance/simulate safely serializes BigInt RPC errors (HTTP 200, never 500) and sanitizeRpcJsonValue handles unsafe BigInts", async () => {
+    expect(
+      sanitizeRpcJsonValue({
+        InstructionError: [3n, { Custom: 6001n }],
+        huge: 9007199254740993n,
+        nested: [{ ok: true, small: 42n }],
+      }),
+    ).toEqual({
+      InstructionError: [3, { Custom: 6001 }],
+      huge: "9007199254740993",
+      nested: [{ ok: true, small: 42 }],
+    });
+
+    const bigintErrHarness = createManagedHarness({
+      simFailLegIndex: 1,
+      simFailErr: { InstructionError: [3n, { Custom: 6001n }] },
+    });
+    const planRes = await bigintErrHarness.handler(
+      new Request("http://localhost/v1/rebalance/plan", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          walletAddress: TEST_WALLET,
+          mode: "connected",
+          presetId: "treasury-shield",
+        }),
+      }),
+    );
+    expect(planRes.status).toBe(200);
+    const plan = (await planRes.json()) as { sessionId: string };
+
+    const simRes = await bigintErrHarness.handler(
+      new Request("http://localhost/v1/rebalance/simulate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId: plan.sessionId }),
+      }),
+    );
+    expect(simRes.status).toBe(200);
+    const sim = (await simRes.json()) as {
+      simulationPassed: boolean;
+      machineState: { phase: string };
+      legs: Array<{ err: unknown }>;
+    };
+    expect(sim.simulationPassed).toBe(false);
+    expect(sim.machineState.phase).toBe("TruthChecked");
+    expect(sim.legs[0]?.err).toEqual({ InstructionError: [3, { Custom: 6001 }] });
   });
 
   it("AppConfig still rejects wildcard CORS_ORIGIN=*", async () => {

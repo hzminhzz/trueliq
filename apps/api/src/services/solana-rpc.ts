@@ -27,6 +27,24 @@ export const TOKEN_2022_PROGRAM_ADDRESS = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXE
 const LAMPORTS_PER_SOL = 1_000_000_000;
 const RPC_MAX_ATTEMPTS = 4;
 
+export function sanitizeRpcJsonValue(value: unknown): unknown {
+  if (typeof value === "bigint") {
+    const asNumber = Number(value);
+    return Number.isSafeInteger(asNumber) ? asNumber : value.toString();
+  }
+  if (Array.isArray(value)) {
+    return value.map(sanitizeRpcJsonValue);
+  }
+  if (value !== null && typeof value === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+      out[k] = sanitizeRpcJsonValue(v);
+    }
+    return out;
+  }
+  return value;
+}
+
 export class SolanaInvalidAddressError extends Data.TaggedError("SolanaInvalidAddressError")<{
   readonly address: string;
   readonly message: string;
@@ -494,7 +512,7 @@ export class SolanaRpcClient extends Context.Service<SolanaRpcClient, SolanaRpcC
           return {
             destAta: String(destAta),
             destTokenProgram: outputTokenProgram,
-            err: simResp.value.err ?? null,
+            err: sanitizeRpcJsonValue(simResp.value.err ?? null),
             unitsConsumed:
               simResp.value.unitsConsumed !== undefined
                 ? Number(simResp.value.unitsConsumed)
@@ -539,12 +557,13 @@ export class SolanaRpcClient extends Context.Service<SolanaRpcClient, SolanaRpcC
           }
 
           if (status.err !== null) {
+            const safeErr = sanitizeRpcJsonValue(status.err);
             return yield* Effect.fail(
               new SolanaSignatureVerificationError({
                 signature: txSignature,
                 reason: "tx_failed",
-                err: status.err,
-                message: `Transaction failed on-chain: ${JSON.stringify(status.err)}`,
+                err: safeErr,
+                message: `Transaction failed on-chain: ${JSON.stringify(safeErr)}`,
               }),
             );
           }
@@ -583,12 +602,13 @@ export class SolanaRpcClient extends Context.Service<SolanaRpcClient, SolanaRpcC
           }
 
           if (tx.meta?.err !== null && tx.meta?.err !== undefined) {
+            const safeErr = sanitizeRpcJsonValue(tx.meta.err);
             return yield* Effect.fail(
               new SolanaSignatureVerificationError({
                 signature: txSignature,
                 reason: "tx_failed",
-                err: tx.meta.err,
-                message: `Transaction meta reports on-chain error: ${JSON.stringify(tx.meta.err)}`,
+                err: safeErr,
+                message: `Transaction meta reports on-chain error: ${JSON.stringify(safeErr)}`,
               }),
             );
           }
