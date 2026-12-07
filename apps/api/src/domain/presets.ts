@@ -11,6 +11,7 @@ export const SOL_GAS_RESERVE = 0.05 as const;
 export const SOL_GAS_RESERVE_LAMPORTS = 50_000_000n;
 export const TIER2_MAX_CENTS = 2_500_000 as const;
 export const TIER2_MAX_USD = 25_000 as const;
+export const TIER1_MAX_LEG_USD = 100_000 as const;
 export const MAX_LEGS = 4 as const;
 export const MIN_LEG_USD_WATCH = 25 as const;
 export const MIN_LEG_USD_CONNECTED = 5 as const;

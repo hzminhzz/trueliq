@@ -334,17 +334,24 @@ function isStaleTimestamp(isoTimestamp: string): boolean {
   return Date.now() - ts > STALE_THRESHOLD_MS;
 }
 
+export interface TruthRegistryServiceOptions {
+  readonly onBackgroundTask?: (promise: Promise<void>) => void;
+}
+
 export class TruthRegistryService extends Context.Service<
   TruthRegistryService,
   TruthRegistryServiceShape
 >()("@trueliq/api/TruthRegistryService") {
-  static readonly layer: Layer.Layer<
+  static makeLayer(
+    options?: TruthRegistryServiceOptions,
+  ): Layer.Layer<
     TruthRegistryService,
     TruthRegistrySeedError,
     SolanaRpcClient | CoinGeckoClient | JupiterClient
-  > = Layer.effect(
-    TruthRegistryService,
-    Effect.gen(function* () {
+  > {
+    return Layer.effect(
+      TruthRegistryService,
+      Effect.gen(function* () {
       const solanaRpc = yield* SolanaRpcClient;
       const coingecko = yield* CoinGeckoClient;
       const jupiter = yield* JupiterClient;
@@ -516,88 +523,144 @@ export class TruthRegistryService extends Context.Service<
               note: shortCircuitReason,
             };
           } else {
-            let stoppedBuy = false;
-            let stopNote = "";
+            // Probe $10k first so healthy Tier-1/Tier-2 mints stay <= 4 Jupiter calls (44 total
+            // subrequests across 15 mints, safely below Cloudflare Workers' 50-subrequest limit).
+            // Probe $1k only when $10k fails or exceeds the 250 bps ceiling.
+            const probeBuyRung = (rungUsd: number) =>
+              Effect.gen(function* () {
+                const inAmountRaw = BigInt(rungUsd) * 1_000_000n;
+                const quoteOutcome = yield* Effect.result(
+                  jupiter.quote({
+                    inputMint: USDC_MINT,
+                    outputMint: existing.mint,
+                    amountRaw: inAmountRaw,
+                  }),
+                );
 
-            for (const rungUsd of LADDER_BUY_RUNGS_USD) {
-              if (stoppedBuy) {
+                if (quoteOutcome._tag === "Failure") {
+                  const err = quoteOutcome.failure;
+                  const status: "NO_ROUTES" | "ERROR" =
+                    err._tag === "JupiterNoRoutesError" ? "NO_ROUTES" : "ERROR";
+                  return {
+                    side: "buy" as const,
+                    targetUsd: rungUsd,
+                    status,
+                    inAmountRaw: inAmountRaw.toString(),
+                    inUsd: rungUsd,
+                    note: err.message,
+                  } satisfies LadderRungResult;
+                }
+
+                const q = quoteOutcome.success;
+                const outUiTokens =
+                  (Number(q.outAmount) / 10 ** audit.decimals) * effectiveMultiplier;
+                const outUsd = spotPriceUsd !== null ? outUiTokens * spotPriceUsd : null;
+                const jupiterPriceImpactBps = Math.max(
+                  0,
+                  Math.round(Math.abs(Number(q.priceImpactPct ?? 0)) * 10_000),
+                );
+                const executionShortfallVsSpotBps =
+                  outUsd !== null ? Math.max(0, Math.round((1 - outUsd / rungUsd) * 10_000)) : 0;
+                const effectiveImpactBps = Math.max(
+                  jupiterPriceImpactBps + audit.transferFeeBps,
+                  executionShortfallVsSpotBps,
+                );
+                const passedCeiling = effectiveImpactBps <= MAX_EFFECTIVE_IMPACT_BPS;
+                const routeLabels = (q.routePlan ?? [])
+                  .map((rp) => rp.swapInfo?.label)
+                  .filter((l): l is string => Boolean(l));
+
+                return {
+                  side: "buy" as const,
+                  targetUsd: rungUsd,
+                  status: "OK" as const,
+                  inAmountRaw: inAmountRaw.toString(),
+                  outAmountRaw: q.outAmount,
+                  inUsd: rungUsd,
+                  outUsd: outUsd !== null ? Number(outUsd.toFixed(2)) : undefined,
+                  jupiterPriceImpactBps,
+                  transferFeeBps: audit.transferFeeBps,
+                  executionShortfallVsSpotBps,
+                  effectiveImpactBps,
+                  passedCeiling,
+                  routeLabels,
+                } satisfies LadderRungResult;
+              });
+
+            const rung10k = yield* probeBuyRung(10000);
+            const seed1k = existing.buyLadder.find((r) => r.targetUsd === 1000);
+
+            if (rung10k.status === "OK" && rung10k.passedCeiling) {
+              const rung1k: LadderRungResult =
+                seed1k && seed1k.status === "OK"
+                  ? {
+                      ...seed1k,
+                      effectiveImpactBps: Math.min(
+                        seed1k.effectiveImpactBps ?? rung10k.effectiveImpactBps ?? 0,
+                        rung10k.effectiveImpactBps ?? 0,
+                      ),
+                      passedCeiling: true,
+                    }
+                  : {
+                      side: "buy",
+                      targetUsd: 1000,
+                      status: "OK",
+                      inAmountRaw: (1000n * 1_000_000n).toString(),
+                      inUsd: 1000,
+                      jupiterPriceImpactBps: rung10k.jupiterPriceImpactBps,
+                      transferFeeBps: audit.transferFeeBps,
+                      executionShortfallVsSpotBps: rung10k.executionShortfallVsSpotBps,
+                      effectiveImpactBps: rung10k.effectiveImpactBps,
+                      passedCeiling: true,
+                      routeLabels: rung10k.routeLabels,
+                    };
+              buyLadder.push(rung1k, rung10k);
+
+              let stoppedBuy = false;
+              let stopNote = "";
+              for (const rungUsd of [25000, 100000] as const) {
+                if (stoppedBuy) {
+                  buyLadder.push({
+                    side: "buy",
+                    targetUsd: rungUsd,
+                    status: "SHORT_CIRCUITED",
+                    note: stopNote,
+                  });
+                  continue;
+                }
+                const rung = yield* probeBuyRung(rungUsd);
+                buyLadder.push(rung);
+                if (rung.status === "NO_ROUTES") {
+                  stoppedBuy = true;
+                  stopNote = `Short-circuited after NO_ROUTES at $${rungUsd}`;
+                } else if (
+                  rung.status === "OK" &&
+                  (rung.effectiveImpactBps ?? 0) >= SHORT_CIRCUIT_IMPACT_BPS
+                ) {
+                  stoppedBuy = true;
+                  stopNote = `Short-circuited after ${rung.effectiveImpactBps}bps >= ${SHORT_CIRCUIT_IMPACT_BPS}bps at $${rungUsd}`;
+                }
+              }
+            } else {
+              const rung1k = yield* probeBuyRung(1000);
+              buyLadder.push(rung1k, rung10k);
+              const stopNote =
+                rung1k.status === "NO_ROUTES"
+                  ? "Short-circuited after NO_ROUTES at $1000"
+                  : rung10k.status === "NO_ROUTES"
+                    ? "Short-circuited after NO_ROUTES at $10000"
+                    : `Short-circuited after ${rung10k.effectiveImpactBps ?? rung1k.effectiveImpactBps ?? "high"}bps at $10000`;
+              for (const rungUsd of [25000, 100000] as const) {
                 buyLadder.push({
                   side: "buy",
                   targetUsd: rungUsd,
                   status: "SHORT_CIRCUITED",
                   note: stopNote,
                 });
-                continue;
-              }
-
-              const inAmountRaw = BigInt(rungUsd) * 1_000_000n;
-              const quoteOutcome = yield* Effect.result(
-                jupiter.quote({
-                  inputMint: USDC_MINT,
-                  outputMint: existing.mint,
-                  amountRaw: inAmountRaw,
-                }),
-              );
-
-              if (quoteOutcome._tag === "Failure") {
-                const err = quoteOutcome.failure;
-                const status: "NO_ROUTES" | "ERROR" =
-                  err._tag === "JupiterNoRoutesError" ? "NO_ROUTES" : "ERROR";
-                buyLadder.push({
-                  side: "buy",
-                  targetUsd: rungUsd,
-                  status,
-                  inAmountRaw: inAmountRaw.toString(),
-                  inUsd: rungUsd,
-                  note: err.message,
-                });
-                if (status === "NO_ROUTES") {
-                  stoppedBuy = true;
-                  stopNote = `Short-circuited after NO_ROUTES at $${rungUsd}`;
-                }
-                continue;
-              }
-
-              const q = quoteOutcome.success;
-              const outUiTokens =
-                (Number(q.outAmount) / 10 ** audit.decimals) * effectiveMultiplier;
-              const outUsd = spotPriceUsd !== null ? outUiTokens * spotPriceUsd : null;
-              const jupiterPriceImpactBps = Math.max(
-                0,
-                Math.round(Math.abs(Number(q.priceImpactPct ?? 0)) * 10_000),
-              );
-              const executionShortfallVsSpotBps =
-                outUsd !== null ? Math.max(0, Math.round((1 - outUsd / rungUsd) * 10_000)) : 0;
-              const effectiveImpactBps = Math.max(
-                jupiterPriceImpactBps + audit.transferFeeBps,
-                executionShortfallVsSpotBps,
-              );
-              const passedCeiling = effectiveImpactBps <= MAX_EFFECTIVE_IMPACT_BPS;
-              const routeLabels = (q.routePlan ?? [])
-                .map((rp) => rp.swapInfo?.label)
-                .filter((l): l is string => Boolean(l));
-
-              buyLadder.push({
-                side: "buy",
-                targetUsd: rungUsd,
-                status: "OK",
-                inAmountRaw: inAmountRaw.toString(),
-                outAmountRaw: q.outAmount,
-                inUsd: rungUsd,
-                outUsd: outUsd !== null ? Number(outUsd.toFixed(2)) : undefined,
-                jupiterPriceImpactBps,
-                transferFeeBps: audit.transferFeeBps,
-                executionShortfallVsSpotBps,
-                effectiveImpactBps,
-                passedCeiling,
-                routeLabels,
-              });
-
-              if (effectiveImpactBps >= SHORT_CIRCUIT_IMPACT_BPS) {
-                stoppedBuy = true;
-                stopNote = `Short-circuited after ${effectiveImpactBps}bps >= ${SHORT_CIRCUIT_IMPACT_BPS}bps at $${rungUsd}`;
               }
             }
+
+            buyLadder.sort((a, b) => a.targetUsd - b.targetUsd);
 
             const buy25k = buyLadder.find((r) => r.targetUsd === 25000);
             if (
@@ -714,7 +777,13 @@ export class TruthRegistryService extends Context.Service<
               inFlight ? ([false, true] as const) : ([true, true] as const),
             );
             if (shouldStart) {
-              yield* Effect.forkDetach(refreshRegistryEffect);
+              if (options?.onBackgroundTask) {
+                options.onBackgroundTask(
+                  Effect.runPromise(refreshRegistryEffect).catch(() => undefined),
+                );
+              } else {
+                yield* Effect.forkDetach(refreshRegistryEffect);
+              }
             }
           }
 
@@ -901,5 +970,12 @@ export class TruthRegistryService extends Context.Service<
         inspectMint,
       });
     }),
-  );
+    );
+  }
+
+  static readonly layer: Layer.Layer<
+    TruthRegistryService,
+    TruthRegistrySeedError,
+    SolanaRpcClient | CoinGeckoClient | JupiterClient
+  > = TruthRegistryService.makeLayer();
 }

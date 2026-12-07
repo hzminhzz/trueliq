@@ -60,7 +60,10 @@ export class TrueLiqCoordinatorDO extends DurableObject<WorkerEnv> {
 
     const cfg = buildWorkerConfig(this.env);
     const configLayer = Layer.succeed(AppConfig, cfg);
-    const appLayer = makeAppLayer(cfg.corsOrigins, { appConfig: configLayer }).pipe(
+    const appLayer = makeAppLayer(cfg.corsOrigins, {
+      appConfig: configLayer,
+      onBackgroundTask: (promise) => this.ctx.waitUntil(promise),
+    }).pipe(
       Layer.provide(HttpServer.layerServices),
     );
     const { handler } = HttpRouter.toWebHandler(appLayer);

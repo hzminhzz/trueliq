@@ -2039,6 +2039,7 @@ export interface AppLayerOverrides {
   readonly rateLimiter?: Layer.Layer<RateLimiter>;
   readonly sessionStore?: Layer.Layer<RebalanceSessionStore>;
   readonly sessionRegistry?: Layer.Layer<SessionRegistry>;
+  readonly onBackgroundTask?: (promise: Promise<void>) => void;
 }
 
 export const makeAppLayer = (
@@ -2059,7 +2060,10 @@ export const makeAppLayer = (
   const upstreamLayer = Layer.mergeAll(coingeckoLayer, jupiterLayer, solanaRpcLayer);
 
   const truthRegistryLayer =
-    overrides?.truthRegistry ?? TruthRegistryService.layer.pipe(Layer.provide(upstreamLayer));
+    overrides?.truthRegistry ??
+    TruthRegistryService.makeLayer({
+      onBackgroundTask: overrides?.onBackgroundTask,
+    }).pipe(Layer.provide(upstreamLayer));
 
   const sessionStoreLayer = overrides?.sessionStore ?? RebalanceSessionStore.layer;
   const sessionRegistryLayer =

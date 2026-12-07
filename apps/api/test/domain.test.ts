@@ -783,6 +783,64 @@ describe("domain/planner — matchDirectBipartiteLegs & Audit Bundle", () => {
     expect(tier2Plan.projectedPostPlanAllocation).not.toBe(tier2Plan.targetAllocation);
   });
 
+  it("plans bounded <=$100k Tier-1 and <=$25k Tier-2 tranches for mega-whale wallets whose full-balance SOL exit exceeds 250 bps", () => {
+    const solLamports = 357_122_169_826_376n; // ~357,122.17 SOL @ $61.21 = ~$21.86M spot
+    const solPrice = 61.213484;
+    const bonkMint = "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263";
+
+    const diagnosis = buildPortfolioDiagnosis({
+      walletAddress: "GBrURzmtWujJRTA3Bkvo7ZgWuZYLMMwPCwre7BejJXnK",
+      solBalance: { lamports: solLamports, priceUsd: solPrice },
+      tokenBalances: [
+        {
+          mint: bonkMint,
+          symbol: "Bonk",
+          decimals: 5,
+          balance: 986_434_345_526.57,
+          balanceRaw: "98643434552657010",
+          priceUsd: 0.000002,
+        },
+      ],
+      exitQuotes: {
+        // Full-wallet $21.86M SOL dump moves the market (2,894 bps), while $100k tranches execute cleanly
+        [mintOf("SOL")]: { status: "ok", outAmountUsd: 15_534_000, priceImpactBps: 2894 },
+        [bonkMint]: { status: "ok", outAmountUsd: 1_200_000, priceImpactBps: 3800 },
+      },
+    });
+
+    const clamped = clampAndRedistributeWeights({
+      analyzedNavUsd: diagnosis.analyzedNavUsd,
+      requestedWeights: [
+        { mint: mintOf("SOL"), weightBps: 3500 },
+        { mint: mintOf("USDY"), weightBps: 3000 },
+        { mint: mintOf("SPYx"), weightBps: 2000 },
+        { mint: mintOf("GLDx"), weightBps: 1500 },
+      ],
+    });
+
+    const plan = matchDirectBipartiteLegs({
+      holdings: diagnosis.holdings,
+      clampedTargets: clamped.targets,
+      analyzedNavUsd: diagnosis.analyzedNavUsd,
+      mode: "watch",
+    });
+
+    // Must produce 3 diverse legs (SOL -> USDY, SOL -> SPYx, SOL -> GLDx) and NEVER return 0 legs
+    expect(plan.legs.length).toBe(3);
+    expect(plan.legs.every((l) => l.inputMint === mintOf("SOL"))).toBe(true);
+    const byOut = new Map(plan.legs.map((l) => [l.outputSymbol, l] as const));
+    expect(byOut.get("USDY")?.legUsd).toBe(100_000);
+    expect(byOut.get("SPYx")?.legUsd).toBe(100_000);
+    expect(byOut.get("GLDx")?.legUsd).toBeLessThanOrEqual(25_000);
+    expect(byOut.get("GLDx")?.legUsd).toBeGreaterThan(20_000);
+
+    // Input SOL for $100k tranche must be sized from spot price (~1,633.6 SOL), NOT inflated by 28.9% dump haircut (~2,299 SOL)
+    const usdyLegSol = Number(byOut.get("USDY")!.inputAmountRaw) / 1e9;
+    expect(usdyLegSol).toBeGreaterThan(1600);
+    expect(usdyLegSol).toBeLessThan(1670);
+    expect(plan.preservedSolReserveUi).toBeGreaterThanOrEqual(SOL_GAS_RESERVE);
+  });
+
   it("never sells Stranded holdings or breaches 0.05 SOL reserve when SOL balance is below 0.05 SOL", () => {
     const strandedMint = "StrandedMint1111111111111111111111111111111";
     const diagnosis = buildPortfolioDiagnosis({

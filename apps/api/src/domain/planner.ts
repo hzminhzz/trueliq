@@ -4,11 +4,13 @@ import {
   COINGECKO_ATTRIBUTION,
   DEFAULT_SYMBOL_BY_MINT,
   DEFAULT_TIER_BY_MINT,
+  isStablecoinMint,
   MAX_LEGS,
   MIN_LEG_USD_CONNECTED,
   MIN_LEG_USD_WATCH,
   SOL_GAS_RESERVE,
   SOL_GAS_RESERVE_LAMPORTS,
+  TIER1_MAX_LEG_USD,
   TIER2_MAX_USD,
   TRUELIQ_DISCLAIMER,
   type RebalanceMode,
@@ -253,31 +255,51 @@ export function matchDirectBipartiteLegs(
     }
   }
 
-  // Build eligible overweight sources O (exclude Stranded and illiquid holdings exceeding 250 bps Truth Gate ceiling)
+  // Build eligible overweight sources O:
+  // - Always exclude Stranded holdings or zero executable value.
+  // - Exclude illiquid long-tail holdings (> 250 bps / SevereHaircut), while keeping liquid Tier-1
+  //   base/curated assets (SOL, stablecoins, Tier1Core RWAs) eligible even when a mega-whale's
+  //   full-balance Diagnose dump quote exceeds 250 bps (since legs are capped to <= $100k tranches).
   const MAX_SOURCE_EXIT_IMPACT_BPS = 250;
   const sources: MutableSource[] = [];
   for (const h of input.holdings) {
     if (
       h.bucket !== "Analyzed" ||
       h.statusTag === "Stranded" ||
-      h.statusTag === "SevereHaircut" ||
-      (h.priceImpactBps !== null && h.priceImpactBps > MAX_SOURCE_EXIT_IMPACT_BPS) ||
       h.executableValueUsd === null ||
       h.executableValueUsd <= 0
     ) {
       continue;
     }
 
+    const sourceTier = resolveTier(h.mint, targetByMint.get(h.mint)?.tier, input.tierByMint);
+    const isLiquidTier1Source =
+      h.mint === BASE_ASSETS.SOL.mint || isStablecoinMint(h.mint) || sourceTier === "Tier1Core";
+    const exceedsImpactCeiling =
+      h.statusTag === "SevereHaircut" ||
+      (h.priceImpactBps !== null && h.priceImpactBps > MAX_SOURCE_EXIT_IMPACT_BPS);
+
+    if (!isLiquidTier1Source && exceedsImpactCeiling) {
+      continue;
+    }
+
+    const hasFullDumpDistortion =
+      isLiquidTier1Source &&
+      exceedsImpactCeiling &&
+      h.spotValueUsd !== null &&
+      h.spotValueUsd > 0;
+    const sourceBasisUsd = hasFullDumpDistortion ? h.spotValueUsd! : h.executableValueUsd;
+
     const isSol = h.mint === BASE_ASSETS.SOL.mint;
     let swappableBalanceRaw = h.balanceRaw;
-    let swappableExecutableUsd = h.executableValueUsd;
+    let swappableExecutableUsd = sourceBasisUsd;
 
     if (isSol) {
       const swappableUi = Math.max(0, h.balanceUi - SOL_GAS_RESERVE);
       swappableBalanceRaw =
         h.balanceRaw > SOL_GAS_RESERVE_LAMPORTS ? h.balanceRaw - SOL_GAS_RESERVE_LAMPORTS : 0n;
       swappableExecutableUsd =
-        h.balanceUi > 0 ? swappableUi * (h.executableValueUsd / h.balanceUi) : 0;
+        h.balanceUi > 0 ? swappableUi * (sourceBasisUsd / h.balanceUi) : 0;
     }
 
     const targetUsd = targetUsdForMint(h.mint);
@@ -287,10 +309,10 @@ export function matchDirectBipartiteLegs(
         mint: h.mint,
         symbol: resolveSymbol(h.mint, h.symbol, input.symbolByMint),
         decimals: resolveDecimals(h.mint, h.decimals, input.decimalsByMint),
-        tier: resolveTier(h.mint, targetByMint.get(h.mint)?.tier, input.tierByMint),
+        tier: sourceTier,
         balanceRaw: h.balanceRaw,
         balanceUi: h.balanceUi,
-        executableUsd: h.executableValueUsd,
+        executableUsd: sourceBasisUsd,
         swappableBalanceRaw,
         remainingSwappableBalanceRaw: swappableBalanceRaw,
         remainingExcessUsd: excessUsd,
@@ -318,7 +340,9 @@ export function matchDirectBipartiteLegs(
     const targetUsd = targetUsdForMint(target.mint);
     const rawDeficit = targetUsd - currentAssetUsd;
     const maxAdditionalUsd =
-      tier === "Tier2Capped" ? Math.max(0, TIER2_MAX_USD - currentAssetUsd) : Number.POSITIVE_INFINITY;
+      tier === "Tier2Capped"
+        ? Math.max(0, TIER2_MAX_USD - currentAssetUsd)
+        : TIER1_MAX_LEG_USD;
     const deficitUsd = Math.min(rawDeficit, maxAdditionalUsd);
 
     if (deficitUsd >= minLegUsd) {

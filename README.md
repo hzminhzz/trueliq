@@ -102,17 +102,17 @@ pnpm benchmark
 
 ```mermaid
 flowchart LR
-  subgraph Client["apps/web (Next.js 16.5)"]
+  subgraph Client["apps/web (Next.js 16.5 · Cloudflare Pages Static Assets)"]
     UI["4-Stage Pipeline + RWA Truth Matrix"]
     Wallet["@wallet-ui/react 4.4.1 + @solana/kit 8.4"]
     UI --> Wallet
   end
 
-  subgraph BFF["apps/api (Effect 4.1.1 BFF · Single-Replica)"]
+  subgraph BFF["apps/api (Cloudflare Worker + TrueLiqCoordinatorDO · Effect 4.1.1)"]
     Routes["HttpApi Routes + Security Headers + CORS"]
     Engine["Valuation · Truth Filter · Stress Test · Bipartite Planner"]
     Pacer["Jupiter Pacer (concurrency=1, 1150ms)"]
-    Sessions["In-Memory Effect Ref Sessions"]
+    Sessions["TrueLiqCoordinatorDO Effect Ref Sessions"]
     Routes --> Engine
     Engine --> Pacer
     Routes --> Sessions
@@ -284,20 +284,27 @@ NEXT_PUBLIC_API_URL=https://trueliq-api.minhvh-coding.workers.dev pnpm --filter 
 
 ## 7. Screenshots / Demo Flow
 
-TrueLiq walks judges and portfolio managers through a deterministic 4-stage pipeline plus the standalone RWA Truth Matrix (capture slots prepared for final submission):
+TrueLiq walks judges and portfolio managers through a deterministic 4-stage pipeline plus the standalone RWA Truth Matrix (captured live from `https://trueliq.minhvh-coding.workers.dev`):
 
 1. **Stage 1 — Wallet X-Ray & Phantom Haircut (`Watch Mode` or Connected Wallet)**
    - Paste any Solana address or pick a live Mainnet Whale Preset to compare **Spot Value** vs. **Executable Value**, inspect **Phantom Haircut** bps, and separate **Dust**, **Unpriced**, and **Unquoted Tail** buckets.
-   - _Screenshot slot: `docs/screenshots/01-wallet-xray-phantom-haircut.png`_
+
+   ![Stage 1 — Wallet X-Ray & Phantom Haircut](./docs/screenshots/01-wallet-xray-phantom-haircut.png)
+
 2. **Stage 2 — 15-Mint Solana RWA Truth Matrix**
    - Inspect live two-way `$1k`/`$10k`/`$25k`/`$100k` buy and `$25k` exit bps across all 15 Solana RWAs alongside on-chain Token-2022 extension flags (`ScaledUiAmountConfig`, `DefaultAccountState=Frozen`, `TransferFeeConfig`, `SpoofRisk`).
-   - _Screenshot slot: `docs/screenshots/02-rwa-truth-matrix.png`_
+
+   ![Stage 2 — 15-Mint Solana RWA Truth Matrix](./docs/screenshots/02-rwa-truth-matrix.png)
+
 3. **Stage 3 — Target Allocation & 365-Day Worst-10 SOL Crash-Day Stress Test**
    - Adjust sleeve weights with automatic `Tier2Capped` (`$25k`) clamping and compare historical drawdown on the **Worst-10 SOL Crash Days** against current holdings with explicit **Historical Coverage** reporting.
-   - _Screenshot slot: `docs/screenshots/03-allocation-stress-test.png`_
+
+   ![Stage 3 — Target Allocation & 365-Day Stress Test](./docs/screenshots/03-allocation-stress-test.png)
+
 4. **Stage 4 — Bounded `<= 4`-Leg Direct Rebalance, Pre-Sign Simulation & Verified Settlement**
    - Review **Target Allocation** vs. **Projected Post-Plan Allocation**, inspect Mainnet `simulateTransaction` `destAta` deltas and compute units per leg, sign sequentially via `@wallet-ui/react`, and export the verifiable **Audit Bundle** (JSON/Markdown).
-   - _Screenshot slot: `docs/screenshots/04-rebalance-simulation-settlement.png`_
+
+   ![Stage 4 — Live Mainnet Simulation & Audit Bundle Export](./docs/screenshots/04-rebalance-simulation-settlement.png)
 
 ---
 
