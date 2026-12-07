@@ -253,9 +253,12 @@ pnpm --filter @trueliq/api dev
 pnpm --filter @trueliq/web dev
 ```
 
-### 3. Production Deployment (Cloudflare Workers + Durable Object)
+### 3. Production Deployment (Cloudflare Workers + Durable Object + Pages Static Assets)
 
-`apps/api` deploys via **Cloudflare Wrangler** ([`apps/api/wrangler.jsonc`](./apps/api/wrangler.jsonc)) behind a single global Durable Object (`TrueLiqCoordinatorDO` in [`apps/api/src/coordinator-do.ts`](./apps/api/src/coordinator-do.ts)), preserving strict single-writer consistency for `RebalanceSessionStore`, `SessionRegistry`, per-IP rate limiting, and the serialized `Semaphore(1)` Jupiter pacer without external databases.
+- **Live Web App:** `https://trueliq.minhvh-coding.workers.dev` (Cloudflare Pages on Workers Static Assets via [`apps/web/wrangler.jsonc`](./apps/web/wrangler.jsonc) + [`apps/web/public/_headers`](./apps/web/public/_headers))
+- **Live API Worker:** `https://trueliq-api.minhvh-coding.workers.dev` (Cloudflare Workers + single global Durable Object `TrueLiqCoordinatorDO` via [`apps/api/wrangler.jsonc`](./apps/api/wrangler.jsonc))
+
+`apps/api` deploys via **Cloudflare Wrangler** behind `TrueLiqCoordinatorDO` ([`apps/api/src/coordinator-do.ts`](./apps/api/src/coordinator-do.ts)), preserving strict single-writer consistency for `RebalanceSessionStore`, `SessionRegistry`, per-IP rate limiting, and the serialized `Semaphore(1)` Jupiter pacer without external databases. `apps/web` exports statically (`output: 'export'`) with edge-enforced CSP and security headers in `public/_headers`.
 
 ```bash
 # Local Cloudflare workerd preview (copy apps/api/.dev.vars.example -> apps/api/.dev.vars)
@@ -269,8 +272,12 @@ pnpm deploy:api:dry-run
 pnpm --filter @trueliq/api exec wrangler secret put COINGECKO_API_KEY
 pnpm --filter @trueliq/api exec wrangler secret put SOLANA_RPC_URL
 
-# Deploy Worker + Durable Object to Cloudflare
+# Deploy API Worker + Durable Object to Cloudflare
 pnpm --filter @trueliq/api deploy:cf
+
+# Build static Next.js export and deploy Web to Cloudflare Pages (Workers Static Assets)
+NEXT_PUBLIC_API_URL=https://trueliq-api.minhvh-coding.workers.dev pnpm --filter @trueliq/web build
+(cd apps/web && ../api/node_modules/.bin/wrangler deploy --config wrangler.jsonc)
 ```
 
 ---

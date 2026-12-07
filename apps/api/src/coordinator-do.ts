@@ -2,7 +2,7 @@ import { DurableObject } from "cloudflare:workers";
 import { Layer, Redacted } from "effect";
 import { HttpRouter, HttpServer } from "effect/http";
 import { makeAppLayer } from "./app.ts";
-import { AppConfig, type AppConfigShape } from "./config.ts";
+import { AppConfig, parseCorsOrigins, type AppConfigShape } from "./config.ts";
 
 export interface WorkerEnv {
   readonly COORDINATOR: DurableObjectNamespace;
@@ -14,20 +14,9 @@ export interface WorkerEnv {
   readonly JUPITER_API_KEY?: string;
 }
 
-function parseCorsOrigin(raw: string | undefined): string {
-  const trimmed = (raw ?? "http://localhost:3000").trim();
-  if (trimmed.length === 0 || trimmed === "*") {
-    throw new Error("CORS_ORIGIN must be an explicit http(s) origin and never wildcard '*'");
-  }
-  const parsed = new URL(trimmed);
-  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
-    throw new Error("CORS_ORIGIN must be a valid http(s) origin URL");
-  }
-  return parsed.origin;
-}
-
 function buildWorkerConfig(env: WorkerEnv): AppConfigShape {
-  const corsOrigin = parseCorsOrigin(env.CORS_ORIGIN);
+  const corsOrigins = parseCorsOrigins(env.CORS_ORIGIN ?? "http://localhost:3000");
+  const corsOrigin = corsOrigins.join(",");
   const parsedSpacing = Number.parseInt(env.JUPITER_MIN_SPACING_MS ?? "1150", 10);
   const jupiterMinSpacingMs =
     Number.isFinite(parsedSpacing) && parsedSpacing >= 0 ? parsedSpacing : 1150;
@@ -36,6 +25,7 @@ function buildWorkerConfig(env: WorkerEnv): AppConfigShape {
     host: "0.0.0.0",
     port: 8787,
     corsOrigin,
+    corsOrigins,
     coingeckoApiKey:
       env.COINGECKO_API_KEY && env.COINGECKO_API_KEY.trim().length > 0
         ? Redacted.make(env.COINGECKO_API_KEY.trim())
@@ -70,7 +60,7 @@ export class TrueLiqCoordinatorDO extends DurableObject<WorkerEnv> {
 
     const cfg = buildWorkerConfig(this.env);
     const configLayer = Layer.succeed(AppConfig, cfg);
-    const appLayer = makeAppLayer(cfg.corsOrigin, { appConfig: configLayer }).pipe(
+    const appLayer = makeAppLayer(cfg.corsOrigins, { appConfig: configLayer }).pipe(
       Layer.provide(HttpServer.layerServices),
     );
     const { handler } = HttpRouter.toWebHandler(appLayer);

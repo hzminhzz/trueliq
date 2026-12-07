@@ -12,7 +12,7 @@ import {
   HttpApiEndpoint,
   HttpApiGroup,
 } from "effect/http-api";
-import { AppConfig } from "./config.ts";
+import { AppConfig, parseCorsOrigins } from "./config.ts";
 import {
   ALLOCATION_PRESETS,
   ALLOCATION_PRESETS_BY_ID,
@@ -2041,7 +2041,12 @@ export interface AppLayerOverrides {
   readonly sessionRegistry?: Layer.Layer<SessionRegistry>;
 }
 
-export const makeAppLayer = (corsOrigin: string, overrides?: AppLayerOverrides) => {
+export const makeAppLayer = (
+  corsOrigin: string | ReadonlyArray<string>,
+  overrides?: AppLayerOverrides,
+) => {
+  const allowedOrigins =
+    typeof corsOrigin === "string" ? [...parseCorsOrigins(corsOrigin)] : [...corsOrigin];
   const configLayer = overrides?.appConfig ?? AppConfig.layer;
 
   const coingeckoLayer =
@@ -2079,7 +2084,7 @@ export const makeAppLayer = (corsOrigin: string, overrides?: AppLayerOverrides) 
     apiWithServices,
     SecurityHeadersMiddleware,
     HttpRouter.cors({
-      allowedOrigins: [corsOrigin],
+      allowedOrigins,
       allowedMethods: ["GET", "POST", "OPTIONS"],
       allowedHeaders: ["Content-Type", "Authorization"],
     }),

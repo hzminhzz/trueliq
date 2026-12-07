@@ -933,16 +933,34 @@ describe("TrueLiq API integration suite", () => {
     expect(sim.legs[0]?.err).toEqual({ InstructionError: [3, { Custom: 6001 }] });
   });
 
-  it("AppConfig still rejects wildcard CORS_ORIGIN=*", async () => {
-    const provider = ConfigProvider.fromEnv({ env: { CORS_ORIGIN: "*" } });
-    const exit = await Effect.runPromiseExit(
+  it("AppConfig parses explicit comma-separated CORS_ORIGIN and still rejects wildcard '*'", async () => {
+    const validProvider = ConfigProvider.fromEnv({
+      env: { CORS_ORIGIN: "https://trueliq.minhvh-coding.workers.dev, http://localhost:3000/" },
+    });
+    const validCfg = await Effect.runPromise(
       Effect.gen(function* () {
         return yield* AppConfig;
       }).pipe(
         Effect.provide(AppConfig.layer),
-        Effect.provideService(ConfigProvider.ConfigProvider, provider),
+        Effect.provideService(ConfigProvider.ConfigProvider, validProvider),
       ),
     );
-    expect(exit._tag).toBe("Failure");
+    expect(validCfg.corsOrigins).toEqual([
+      "https://trueliq.minhvh-coding.workers.dev",
+      "http://localhost:3000",
+    ]);
+
+    for (const badOrigin of ["*", "https://trueliq.minhvh-coding.workers.dev,*"]) {
+      const provider = ConfigProvider.fromEnv({ env: { CORS_ORIGIN: badOrigin } });
+      const exit = await Effect.runPromiseExit(
+        Effect.gen(function* () {
+          return yield* AppConfig;
+        }).pipe(
+          Effect.provide(AppConfig.layer),
+          Effect.provideService(ConfigProvider.ConfigProvider, provider),
+        ),
+      );
+      expect(exit._tag).toBe("Failure");
+    }
   });
 });

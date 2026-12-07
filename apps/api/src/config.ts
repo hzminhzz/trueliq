@@ -4,6 +4,7 @@ export interface AppConfigShape {
   readonly host: string;
   readonly port: number;
   readonly corsOrigin: string;
+  readonly corsOrigins: ReadonlyArray<string>;
   readonly coingeckoApiKey: Redacted.Redacted<string> | undefined;
   readonly solanaRpcUrl: string;
   readonly jupiterApiBaseUrl: string;
@@ -11,28 +12,48 @@ export interface AppConfigShape {
   readonly jupiterMinSpacingMs: number;
 }
 
-const validateCorsOrigin = (origin: string): Effect.Effect<string, Config.ConfigError> => {
-  const trimmed = origin.trim();
-  if (trimmed.length === 0 || trimmed === "*") {
-    return Effect.fail(
-      new Config.ConfigError(
-        new ConfigProvider.SourceError({
-          message: "CORS_ORIGIN must be an explicit origin and never wildcard '*'",
-        }),
-      ),
-    );
+export function parseCorsOrigins(raw: string): ReadonlyArray<string> {
+  const parts = raw
+    .split(",")
+    .map((entry) => entry.trim())
+    .filter((entry) => entry.length > 0);
+  if (parts.length === 0) {
+    throw new Error("CORS_ORIGIN must be an explicit origin and never wildcard '*'");
   }
-  try {
-    const parsed = new URL(trimmed);
-    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
-      throw new Error("Unsupported protocol");
+  const origins: string[] = [];
+  const seen = new Set<string>();
+  for (const part of parts) {
+    if (part === "*" || part.includes("*")) {
+      throw new Error("CORS_ORIGIN must be an explicit origin and never wildcard '*'");
     }
-    return Effect.succeed(parsed.origin);
-  } catch {
+    let parsed: URL;
+    try {
+      parsed = new URL(part);
+    } catch {
+      throw new Error("CORS_ORIGIN must be a valid http(s) origin URL");
+    }
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      throw new Error("CORS_ORIGIN must be a valid http(s) origin URL");
+    }
+    if (!seen.has(parsed.origin)) {
+      seen.add(parsed.origin);
+      origins.push(parsed.origin);
+    }
+  }
+  return origins;
+}
+
+const validateCorsOrigins = (
+  origin: string,
+): Effect.Effect<ReadonlyArray<string>, Config.ConfigError> => {
+  try {
+    return Effect.succeed(parseCorsOrigins(origin));
+  } catch (err) {
     return Effect.fail(
       new Config.ConfigError(
         new ConfigProvider.SourceError({
-          message: "CORS_ORIGIN must be a valid http(s) origin URL",
+          message:
+            err instanceof Error ? err.message : "CORS_ORIGIN must be a valid http(s) origin URL",
         }),
       ),
     );
@@ -50,7 +71,8 @@ export class AppConfig extends Context.Service<AppConfig, AppConfigShape>()(
       const rawCorsOrigin = yield* Config.String("CORS_ORIGIN").pipe(
         Config.withDefault("http://localhost:3000"),
       );
-      const corsOrigin = yield* validateCorsOrigin(rawCorsOrigin);
+      const corsOrigins = yield* validateCorsOrigins(rawCorsOrigin);
+      const corsOrigin = corsOrigins.join(",");
       const coingeckoApiKey = yield* Config.option(Config.Redacted("COINGECKO_API_KEY"));
       const solanaRpcUrl = yield* Config.String("SOLANA_RPC_URL").pipe(
         Config.withDefault("https://api.mainnet-beta.solana.com"),
@@ -77,6 +99,7 @@ export class AppConfig extends Context.Service<AppConfig, AppConfigShape>()(
         host,
         port,
         corsOrigin,
+        corsOrigins,
         coingeckoApiKey: coingeckoApiKey._tag === "Some" ? coingeckoApiKey.value : undefined,
         solanaRpcUrl,
         jupiterApiBaseUrl,

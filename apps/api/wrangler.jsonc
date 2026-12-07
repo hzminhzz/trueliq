@@ -21,6 +21,6 @@
   "vars": {
     "JUPITER_API_BASE_URL": "https://lite-api.jup.ag",
     "JUPITER_MIN_SPACING_MS": "1150",
-    "CORS_ORIGIN": "http://localhost:3000"
+    "CORS_ORIGIN": "https://trueliq.minhvh-coding.workers.dev,http://localhost:3000"
   }
 }
