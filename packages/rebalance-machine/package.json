@@ -1,0 +1,34 @@
+{
+  "name": "@trueliq/rebalance-machine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./raw": "./gen/index.ts",
+    "./effect": "./gen/index.effect.ts"
+  },
+  "scripts": {
+    "gen": "vibestack gen",
+    "check": "vibestack check",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "accept": "spec accept",
+    "new": "spec new",
+    "studio": "spec studio",
+    "postinstall": "vibestack link"
+  },
+  "dependencies": {
+    "effect": "4.1.1"
+  },
+  "devDependencies": {
+    "@effect/vitest": "4.1.1",
+    "@types/node": "^26.6.6",
+    "typescript": "6.0.3",
+    "vibestack": "https://github.com/lalalune/vibestack/releases/download/v0.4.0/vibestack-0.4.0.tgz",
+    "vitest": "5.1.0"
+  },
+  "engines": {
+    "node": ">=26"
+  }
+}

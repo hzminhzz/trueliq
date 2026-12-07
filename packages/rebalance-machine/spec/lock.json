@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "specs": {
+    "spec/index.md": {
+      "@document": [
+        "46676de49a5e"
+      ],
+      "## Domain": [
+        "e3b0c44298fc"
+      ],
+      "Domain / Rebalance plan and session state": [
+        "b9b6de845c61",
+        "e93bb316ade5"
+      ],
+      "Domain / Policy caps and bounds": [
+        "c7c31e2da231",
+        "f40f2f9304bb"
+      ],
+      "Domain / Validated rebalance plan check": [
+        "49d904db4cfe",
+        "a25b17f9d841",
+        "b338bd7eb922"
+      ],
+      "Domain / Inductive safety invariants": [
+        "75a6cd6a89d0",
+        "81946a43a065",
+        "b338bd7eb922"
+      ],
+      "Domain / Monotonic clock and terminal immutability": [
+        "a1a56b68b112",
+        "f1324dffe670",
+        "37f32fb0b0a8"
+      ],
+      "## Story: Truth-Gate Plan Validation": [
+        "b8a8b4adcd72"
+      ],
+      "Story: Truth-Gate Plan Validation / A new session starts cleanly in Draft": [
+        "e3b0c44298fc",
+        "0bfeed938aa9",
+        "37f32fb0b0a8"
+      ],
+      "Story: Truth-Gate Plan Validation / Submitting a plan advances Draft into TruthChecked only when validRebalancePlan holds": [
+        "e3b0c44298fc",
+        "7ba605aa7967",
+        "2a75c2bc3a4c"
+      ],
+      "## Story: Simulate-Before-Sign and Quote Refresh": [
+        "0ab2fbbb0448"
+      ],
+      "Story: Simulate-Before-Sign and Quote Refresh / Recording a simulation binds a future quote expiry to the active plan hash": [
+        "18d61c7cc753",
+        "6ab4e3197361",
+        "37f32fb0b0a8"
+      ],
+      "## Story: Sequential Single-Flight Leg Execution": [
+        "cb15424141c9"
+      ],
+      "Story: Sequential Single-Flight Leg Execution / Starting a leg requires Simulated state, next sequential leg index, and unexpired quote": [
+        "576042b89e1a",
+        "82521fa88f6e",
+        "37f32fb0b0a8"
+      ],
+      "Story: Sequential Single-Flight Leg Execution / Confirming an in-flight leg advances to Simulated or settles on the final leg": [
+        "e3b0c44298fc",
+        "7b85d210fd79",
+        "37f32fb0b0a8"
+      ],
+      "Story: Sequential Single-Flight Leg Execution / Multi-leg execution and full settlement are reachable": [
+        "e3b0c44298fc",
+        "3227540c3f94",
+        "37f32fb0b0a8"
+      ],
+      "## Story: Safe Cancellation, Failure, and Quote Expiry": [
+        "0294f8a05212"
+      ],
+      "Story: Safe Cancellation, Failure, and Quote Expiry / Failing or cancelling transitions to PartialSettled after progress or Aborted before leg 1": [
+        "e3b0c44298fc",
+        "0958dc7c75be",
+        "37f32fb0b0a8"
+      ],
+      "Story: Safe Cancellation, Failure, and Quote Expiry / Quote expiry transitions to PartialSettled after progress or Expired before leg 1": [
+        "e3b0c44298fc",
+        "898f7e8fa19c",
+        "37f32fb0b0a8"
+      ],
+      "Story: Safe Cancellation, Failure, and Quote Expiry / PartialSettled, Aborted, and Expired terminal outcomes are reachable": [
+        "e3b0c44298fc",
+        "0cc9127250cc",
+        "37f32fb0b0a8"
+      ],
+      "## Domain: Simulation Bounds and Witnesses": [
+        "e3b0c44298fc"
+      ],
+      "Domain: Simulation Bounds and Witnesses / Simulator parameter domains and deterministic reachability witnesses": [
+        "069d57ff2814",
+        "fb9be8726d2f",
+        "37f32fb0b0a8"
+      ]
+    }
+  },
+  "contracts": {},
+  "unproved": {}
+}

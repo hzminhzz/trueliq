@@ -1,0 +1,10 @@
+{
+  "version": "0.4.0",
+  "files": {
+    ".agents/claude-settings.json": "fe80c496f6ec5bc3c3233a4b6a83113a754271cd7adc61df670f6d3ea927b09b",
+    ".agents/skills/branches/SKILL.md": "fd36472d41bfcaabe3a45c5f448f32be944e5a0a6042ca99976fe9a05bb98937",
+    ".agents/skills/prove/SKILL.md": "25328bc3a5e19ecbb445008bdf2d4b7e78a2b30e444e704aed29d2ab326a0272",
+    ".agents/skills/remote/SKILL.md": "214de8002b4b08e412a5941442618449011ee2f0e5a97bb0fdab61caf432f34c",
+    "SPEC.md": "dc8df4496a7c7e4c648e43a25770666d2a3580c9be1d7e3d93e97182147cd549"
+  }
+}

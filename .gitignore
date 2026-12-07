@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.next/
+.spec-cache/
+.studio/
+.cache/
+.worktrees/
+dist/
+coverage/
+*.log
+*.tsbuildinfo

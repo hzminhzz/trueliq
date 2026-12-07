@@ -1,0 +1,2322 @@
+{
+  "schemaVersion": "1.0.0",
+  "startedAt": "2026-12-07T06:51:30.302Z",
+  "completedAt": "2026-12-07T06:52:39.212Z",
+  "allPassed": true,
+  "environment": {
+    "solanaRpcUrl": "https://api.mainnet-beta.solana.com",
+    "jupiterApiBaseUrl": "https://lite-api.jup.ag",
+    "jupiterPacer": {
+      "concurrency": 1,
+      "minSpacingMs": 1150,
+      "totalRequests": 52,
+      "rateLimit429Count": 0,
+      "recovered429Count": 0,
+      "unrecovered429Count": 0
+    },
+    "coingeckoRequests": 24
+  },
+  "assertions": {
+    "assertion1_token2022Audit": {
+      "passed": true,
+      "currentEpoch": "1107",
+      "slot": "478491820",
+      "auditedCount": 17,
+      "mints": [
+        {
+          "symbol": "SOL",
+          "mint": "So11111111111111111111111111111111111111112",
+          "exists": true,
+          "tokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "tokenProgramLabel": "SPL",
+          "decimals": 9,
+          "supplyRaw": "0",
+          "isInitialized": true,
+          "mintAuthority": null,
+          "freezeAuthority": null,
+          "extensionKinds": [],
+          "transferFeeBps": 0,
+          "permanentDelegate": null,
+          "pausable": false,
+          "paused": false,
+          "defaultAccountStateFrozen": false,
+          "scaledUiAmount": null,
+          "nonTransferable": false,
+          "transferHookProgramId": null
+        },
+        {
+          "symbol": "USDC",
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "exists": true,
+          "tokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "tokenProgramLabel": "SPL",
+          "decimals": 6,
+          "supplyRaw": "8173061241413897",
+          "isInitialized": true,
+          "mintAuthority": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
+          "freezeAuthority": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar",
+          "extensionKinds": [],
+          "transferFeeBps": 0,
+          "permanentDelegate": null,
+          "pausable": false,
+          "paused": false,
+          "defaultAccountStateFrozen": false,
+          "scaledUiAmount": null,
+          "nonTransferable": false,
+          "transferHookProgramId": null
+        },
+        {
+          "symbol": "syrupUSDC",
+          "mint": "AvZZF1YaZDziPY2RCK4oJrRVrbN3mTD9NL24hPeaZeUj",
+          "exists": true,
+          "tokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "tokenProgramLabel": "SPL",
+          "decimals": 6,
+          "supplyRaw": "51255756418080",
+          "isInitialized": true,
+          "mintAuthority": "8NuBdT239xkFJVSytBDokhePuGEXw8r6itvQSN5RfKnN",
+          "freezeAuthority": "76QpxAGtsrbwP5nmdCVHyQe2AHVML7cqhxF9FpBxLJjp",
+          "extensionKinds": [],
+          "transferFeeBps": 0,
+          "permanentDelegate": null,
+          "pausable": false,
+          "paused": false,
+          "defaultAccountStateFrozen": false,
+          "scaledUiAmount": null,
+          "nonTransferable": false,
+          "transferHookProgramId": null
+        },
+        {
+          "symbol": "USDY",
+          "mint": "A1KLoBrKBde8Ty9qtNQUtq3C2ortoC3u7twggz7sEto6",
+          "exists": true,
+          "tokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "tokenProgramLabel": "SPL",
+          "decimals": 6,
+          "supplyRaw": "6640168610139",
+          "isInitialized": true,
+          "mintAuthority": "8n2uiRUd1A9NN78PKESkJe6k6zMqtKCZh3MrK1j9qkB1",
+          "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+          "extensionKinds": [],
+          "transferFeeBps": 0,
+          "permanentDelegate": null,
+          "pausable": false,
+          "paused": false,
+          "defaultAccountStateFrozen": false,
+          "scaledUiAmount": null,
+          "nonTransferable": false,
+          "transferHookProgramId": null
+        },
+        {
+          "symbol": "TSLAx",
+          "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "exists": true,
+          "tokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "tokenProgramLabel": "Token-2022",
+          "decimals": 8,
+          "supplyRaw": "22963264939396",
+          "isInitialized": true,
+          "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+          "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+          "extensionKinds": [
+            "MetadataPointer",
+            "PermanentDelegate",
+            "DefaultAccountState",
+            "ScaledUiAmountConfig",
+            "PausableConfig",
+            "ConfidentialTransferMint",
+            "TransferHook",
+            "TokenMetadata"
+          ],
+          "transferFeeBps": 0,
+          "permanentDelegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+          "pausable": true,
+          "paused": false,
+          "defaultAccountStateFrozen": false,
+          "scaledUiAmount": {
+            "multiplier": 1,
+            "newMultiplier": 1,
+            "newMultiplierEffectiveTimestamp": "0",
+            "effectiveMultiplier": 1
+          },
+          "nonTransferable": false,
+          "transferHookProgramId": null
+        },
+        {
+          "symbol": "SPYx",
+          "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+          "exists": true,
+          "tokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "tokenProgramLabel": "Token-2022",
+          "decimals": 8,
+          "supplyRaw": "9523026815126",
+          "isInitialized": true,
+          "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+          "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+          "extensionKinds": [
+            "MetadataPointer",
+            "PermanentDelegate",
+            "DefaultAccountState",
+            "ScaledUiAmountConfig",
+            "PausableConfig",
+            "ConfidentialTransferMint",
+            "TransferHook",
+            "TokenMetadata"
+          ],
+          "transferFeeBps": 0,
+          "permanentDelegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+          "pausable": true,
+          "paused": false,
+          "defaultAccountStateFrozen": false,
+          "scaledUiAmount": {
+            "multiplier": 1.0057321559499792,
+            "newMultiplier": 1.007474126658766,
+            "newMultiplierEffectiveTimestamp": "1793454300",
+            "effectiveMultiplier": 1.007474126658766
+          },
+          "nonTransferable": false,
+          "transferHookProgramId": null
+        },
+        {
+          "symbol": "QQQx",
+          "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+          "exists": true,
+          "tokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "tokenProgramLabel": "Token-2022",
+          "decimals": 8,
+          "supplyRaw": "8435934210221",
+          "isInitialized": true,
+          "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+          "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+          "extensionKinds": [
+            "MetadataPointer",
+            "PermanentDelegate",
+            "DefaultAccountState",
+            "ScaledUiAmountConfig",
+            "PausableConfig",
+            "ConfidentialTransferMint",
+            "TransferHook",
+            "TokenMetadata"
+          ],
+          "transferFeeBps": 0,
+          "permanentDelegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+          "pausable": true,
+          "paused": false,
+          "defaultAccountStateFrozen": false,
+          "scaledUiAmount": {
+            "multiplier": 1.0027250296551051,
+            "newMultiplier": 1.0034560758968376,
+            "newMultiplierEffectiveTimestamp": "1789858800",
+            "effectiveMultiplier": 1.0034560758968376
+          },
+          "nonTransferable": false,
+          "transferHookProgramId": null
+        },
+        {
+          "symbol": "NVDAx",
+          "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+          "exists": true,
+          "tokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "tokenProgramLabel": "Token-2022",
+          "decimals": 8,
+          "supplyRaw": "52892531300164",
+          "isInitialized": true,
+          "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+          "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+          "extensionKinds": [
+            "MetadataPointer",
+            "PermanentDelegate",
+            "DefaultAccountState",
+            "ScaledUiAmountConfig",
+            "PausableConfig",
+            "ConfidentialTransferMint",
+            "TransferHook",
+            "TokenMetadata"
+          ],
+          "transferFeeBps": 0,
+          "permanentDelegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+          "pausable": true,
+          "paused": false,
+          "defaultAccountStateFrozen": false,
+          "scaledUiAmount": {
+            "multiplier": 1.001701196801074,
+            "newMultiplier": 1.0028200945446666,
+            "newMultiplierEffectiveTimestamp": "1796175000",
+            "effectiveMultiplier": 1.0028200945446666
+          },
+          "nonTransferable": false,
+          "transferHookProgramId": null
+        },
+        {
+          "symbol": "GLDx",
+          "mint": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re",
+          "exists": true,
+          "tokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "tokenProgramLabel": "Token-2022",
+          "decimals": 8,
+          "supplyRaw": "11626498303318",
+          "isInitialized": true,
+          "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+          "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+          "extensionKinds": [
+            "MetadataPointer",
+            "PermanentDelegate",
+            "DefaultAccountState",
+            "ScaledUiAmountConfig",
+            "PausableConfig",
+            "ConfidentialTransferMint",
+            "TransferHook",
+            "TokenMetadata"
+          ],
+          "transferFeeBps": 0,
+          "permanentDelegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+          "pausable": true,
+          "paused": false,
+          "defaultAccountStateFrozen": false,
+          "scaledUiAmount": {
+            "multiplier": 1,
+            "newMultiplier": 1,
+            "newMultiplierEffectiveTimestamp": "0",
+            "effectiveMultiplier": 1
+          },
+          "nonTransferable": false,
+          "transferHookProgramId": null
+        },
+        {
+          "symbol": "XAUT0",
+          "mint": "AymATz4TCL9sWNEEV9Kvyz45CHVhDZ6kUgjTJPzLpU9P",
+          "exists": true,
+          "tokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "tokenProgramLabel": "SPL",
+          "decimals": 6,
+          "supplyRaw": "2323706619",
+          "isInitialized": true,
+          "mintAuthority": "9FJsE8HkoJgxbbydk2R1Gc3hUruNJWwXR6AKYZWWY7Sy",
+          "freezeAuthority": "9FJsE8HkoJgxbbydk2R1Gc3hUruNJWwXR6AKYZWWY7Sy",
+          "extensionKinds": [],
+          "transferFeeBps": 0,
+          "permanentDelegate": null,
+          "pausable": false,
+          "paused": false,
+          "defaultAccountStateFrozen": false,
+          "scaledUiAmount": null,
+          "nonTransferable": false,
+          "transferHookProgramId": null
+        },
+        {
+          "symbol": "PAXG",
+          "mint": "5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW",
+          "exists": true,
+          "tokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "tokenProgramLabel": "Token-2022",
+          "decimals": 6,
+          "supplyRaw": "4926865884",
+          "isInitialized": true,
+          "mintAuthority": "vrmi2ELTKnUYZnNMiv6nkZv5SKptA2uu9nFSYrehgj1",
+          "freezeAuthority": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+          "extensionKinds": [
+            "MintCloseAuthority",
+            "PermanentDelegate",
+            "TransferFeeConfig",
+            "ConfidentialTransferMint",
+            "ConfidentialTransferFee",
+            "TransferHook",
+            "MetadataPointer",
+            "TokenMetadata"
+          ],
+          "transferFeeBps": 0,
+          "permanentDelegate": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+          "pausable": false,
+          "paused": false,
+          "defaultAccountStateFrozen": false,
+          "scaledUiAmount": null,
+          "nonTransferable": false,
+          "transferHookProgramId": null
+        },
+        {
+          "symbol": "NVDAon",
+          "mint": "gEGtLTPNQ7jcg25zTetkbmF7teoDLcrfTnQfmn2ondo",
+          "exists": true,
+          "tokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "tokenProgramLabel": "Token-2022",
+          "decimals": 9,
+          "supplyRaw": "5675604284313",
+          "isInitialized": true,
+          "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+          "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+          "extensionKinds": [
+            "ScaledUiAmountConfig",
+            "MetadataPointer",
+            "PausableConfig",
+            "DefaultAccountState",
+            "ConfidentialTransferMint",
+            "TransferHook",
+            "TokenMetadata"
+          ],
+          "transferFeeBps": 0,
+          "permanentDelegate": null,
+          "pausable": true,
+          "paused": false,
+          "defaultAccountStateFrozen": false,
+          "scaledUiAmount": {
+            "multiplier": 1.0028331738274692,
+            "newMultiplier": 1.0028331738274692,
+            "newMultiplierEffectiveTimestamp": "1796173444",
+            "effectiveMultiplier": 1.0028331738274692
+          },
+          "nonTransferable": false,
+          "transferHookProgramId": null
+        },
+        {
+          "symbol": "SGOVon",
+          "mint": "HjrN6ChZK2QRL6hMXayjGPLFvxhgjwKEy135VRjondo",
+          "exists": true,
+          "tokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "tokenProgramLabel": "Token-2022",
+          "decimals": 9,
+          "supplyRaw": "1608105460436",
+          "isInitialized": true,
+          "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+          "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+          "extensionKinds": [
+            "ScaledUiAmountConfig",
+            "MetadataPointer",
+            "PausableConfig",
+            "DefaultAccountState",
+            "ConfidentialTransferMint",
+            "TransferHook",
+            "TokenMetadata"
+          ],
+          "transferFeeBps": 0,
+          "permanentDelegate": null,
+          "pausable": true,
+          "paused": false,
+          "defaultAccountStateFrozen": false,
+          "scaledUiAmount": {
+            "multiplier": 1.0279479839285097,
+            "newMultiplier": 1.0279479839285097,
+            "newMultiplierEffectiveTimestamp": "1796087045",
+            "effectiveMultiplier": 1.0279479839285097
+          },
+          "nonTransferable": false,
+          "transferHookProgramId": null
+        },
+        {
+          "symbol": "NVDA",
+          "mint": "6yqHep7MGiy3tTkQv54BkjiATGdVszWZCp36j1VPCsF3",
+          "exists": true,
+          "tokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "tokenProgramLabel": "Token-2022",
+          "decimals": 6,
+          "supplyRaw": "211000000",
+          "isInitialized": true,
+          "mintAuthority": "8WP8xVrxNmVsGi7WJNG2WHi16rRTFfZAapTyzkuLJTac",
+          "freezeAuthority": "8WP8xVrxNmVsGi7WJNG2WHi16rRTFfZAapTyzkuLJTac",
+          "extensionKinds": [
+            "MetadataPointer",
+            "PausableConfig",
+            "DefaultAccountState",
+            "PermanentDelegate",
+            "ScaledUiAmountConfig",
+            "TokenMetadata"
+          ],
+          "transferFeeBps": 0,
+          "permanentDelegate": "Ui3bQKRdTzNRv21sPuXTgmzuz4dLh3sH3B9Y5sxapSR",
+          "pausable": true,
+          "paused": false,
+          "defaultAccountStateFrozen": true,
+          "scaledUiAmount": {
+            "multiplier": 1,
+            "newMultiplier": 1,
+            "newMultiplierEffectiveTimestamp": "0",
+            "effectiveMultiplier": 1
+          },
+          "nonTransferable": false,
+          "transferHookProgramId": null
+        },
+        {
+          "symbol": "USTB",
+          "mint": "CCz3SGVziFeLYk2xfEstkiqJfYkjaSWb2GCABYsVcjo2",
+          "exists": true,
+          "tokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "tokenProgramLabel": "Token-2022",
+          "decimals": 6,
+          "supplyRaw": "66241407626",
+          "isInitialized": true,
+          "mintAuthority": "EfkJFKtVcpo8sgQGWLoaYcutxNdmqed81wdCcpn7egdz",
+          "freezeAuthority": "2Yq4T3mPNfjtEyTxSbRjRKqLf1pwbTasuCQrWe6QpM7x",
+          "extensionKinds": [
+            "DefaultAccountState",
+            "PermanentDelegate",
+            "MetadataPointer",
+            "ScaledUiAmountConfig",
+            "TokenMetadata"
+          ],
+          "transferFeeBps": 0,
+          "permanentDelegate": "2Yq4T3mPNfjtEyTxSbRjRKqLf1pwbTasuCQrWe6QpM7x",
+          "pausable": false,
+          "paused": false,
+          "defaultAccountStateFrozen": true,
+          "scaledUiAmount": {
+            "multiplier": 1,
+            "newMultiplier": 1,
+            "newMultiplierEffectiveTimestamp": "0",
+            "effectiveMultiplier": 1
+          },
+          "nonTransferable": false,
+          "transferHookProgramId": null
+        },
+        {
+          "symbol": "OUSG",
+          "mint": "i7u4r16TcsJTgq1kAG8opmVZyVnAKBwLKu6ZPMwzxNc",
+          "exists": true,
+          "tokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "tokenProgramLabel": "SPL",
+          "decimals": 6,
+          "supplyRaw": "0",
+          "isInitialized": true,
+          "mintAuthority": "6ViaRWzv7p56RfP1A9Hxy2ctu9kfE3XL43SxWuq3E4cE",
+          "freezeAuthority": "6ViaRWzv7p56RfP1A9Hxy2ctu9kfE3XL43SxWuq3E4cE",
+          "extensionKinds": [],
+          "transferFeeBps": 0,
+          "permanentDelegate": null,
+          "pausable": false,
+          "paused": false,
+          "defaultAccountStateFrozen": false,
+          "scaledUiAmount": null,
+          "nonTransferable": false,
+          "transferHookProgramId": null
+        },
+        {
+          "symbol": "USTBC",
+          "mint": "FctjQE1QqqbQvshpEsEWK1DKVwrTMfmJjjZFwa3npump",
+          "exists": true,
+          "tokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "tokenProgramLabel": "Token-2022",
+          "decimals": 6,
+          "supplyRaw": "1000000000000000",
+          "isInitialized": true,
+          "mintAuthority": null,
+          "freezeAuthority": null,
+          "extensionKinds": [
+            "MetadataPointer",
+            "TokenMetadata"
+          ],
+          "transferFeeBps": 0,
+          "permanentDelegate": null,
+          "pausable": false,
+          "paused": false,
+          "defaultAccountStateFrozen": false,
+          "scaledUiAmount": null,
+          "nonTransferable": false,
+          "transferHookProgramId": null
+        }
+      ]
+    },
+    "assertion2_coingeckoSchemaAnd365dAlignment": {
+      "passed": true,
+      "rwaMarketsSchemaKeys": [
+        "asset_type",
+        "id",
+        "image",
+        "name",
+        "symbol",
+        "tokenized_market_data"
+      ],
+      "rwaMarketsCount": 7,
+      "coinsMarketsCount": 4,
+      "onchainTokensCount": 15,
+      "rawRwaCore8OverlapDays": 111,
+      "core8OverlapDays": 365,
+      "core8DateRange": {
+        "minDate": "2025-12-08",
+        "maxDate": "2026-12-07"
+      },
+      "syrupUsdcDays": 365,
+      "all9OverlapDays": 365,
+      "chartSummaries": [
+        {
+          "assetKey": "SOL",
+          "source": "/coins/solana/market_chart?vs_currency=usd&days=365",
+          "rawPoints": 366,
+          "uniqueUtcDays": 365,
+          "minDate": "2025-12-08",
+          "maxDate": "2026-12-07"
+        },
+        {
+          "assetKey": "syrupUSDC",
+          "source": "/coins/syrupusdc/market_chart?vs_currency=usd&days=365",
+          "rawPoints": 366,
+          "uniqueUtcDays": 365,
+          "minDate": "2025-12-08",
+          "maxDate": "2026-12-07"
+        },
+        {
+          "assetKey": "USDY",
+          "source": "/coins/ondo-us-dollar-yield/market_chart?vs_currency=usd&days=365",
+          "rawPoints": 366,
+          "uniqueUtcDays": 365,
+          "minDate": "2025-12-08",
+          "maxDate": "2026-12-07"
+        },
+        {
+          "assetKey": "tesla",
+          "source": "/rwas/tesla/market_chart?days=365",
+          "rawPoints": 366,
+          "uniqueUtcDays": 366,
+          "minDate": "2025-12-07",
+          "maxDate": "2026-12-07"
+        },
+        {
+          "assetKey": "spdr-s-p-500-etf-trust",
+          "source": "/rwas/spdr-s-p-500-etf-trust/market_chart?days=365",
+          "rawPoints": 366,
+          "uniqueUtcDays": 366,
+          "minDate": "2025-12-07",
+          "maxDate": "2026-12-07"
+        },
+        {
+          "assetKey": "invesco-qqq-etf",
+          "source": "/coins/nasdaq-xstock/market_chart?vs_currency=usd&days=365",
+          "rawPoints": 366,
+          "uniqueUtcDays": 365,
+          "minDate": "2025-12-08",
+          "maxDate": "2026-12-07",
+          "rawRwaUniqueUtcDays": 111,
+          "fallbackCoinEndpoint": "/coins/nasdaq-xstock/market_chart?vs_currency=usd&days=365"
+        },
+        {
+          "assetKey": "nvidia",
+          "source": "/rwas/nvidia/market_chart?days=365",
+          "rawPoints": 366,
+          "uniqueUtcDays": 366,
+          "minDate": "2025-12-07",
+          "maxDate": "2026-12-07"
+        },
+        {
+          "assetKey": "spdr-gold-shares",
+          "source": "/rwas/spdr-gold-shares/market_chart?days=365",
+          "rawPoints": 366,
+          "uniqueUtcDays": 366,
+          "minDate": "2025-12-07",
+          "maxDate": "2026-12-07"
+        },
+        {
+          "assetKey": "gold",
+          "source": "/rwas/gold/market_chart?days=365",
+          "rawPoints": 366,
+          "uniqueUtcDays": 366,
+          "minDate": "2025-12-07",
+          "maxDate": "2026-12-07"
+        }
+      ],
+      "spotPrices": [
+        {
+          "symbol": "SOL",
+          "mint": "So11111111111111111111111111111111111111112",
+          "spotPriceUsd": 61.87,
+          "source": "coins_markets",
+          "onchainPriceUsd": null,
+          "marketPriceUsd": 61.87,
+          "topPoolReserveUsd": null,
+          "volume24hUsd": 4218319157
+        },
+        {
+          "symbol": "USDC",
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "spotPriceUsd": 0.999744,
+          "source": "coins_markets",
+          "onchainPriceUsd": null,
+          "marketPriceUsd": 0.999744,
+          "topPoolReserveUsd": null,
+          "volume24hUsd": 16055208968
+        },
+        {
+          "symbol": "syrupUSDC",
+          "mint": "AvZZF1YaZDziPY2RCK4oJrRVrbN3mTD9NL24hPeaZeUj",
+          "spotPriceUsd": 1.1958066756,
+          "source": "onchain",
+          "onchainPriceUsd": 1.1958066756,
+          "marketPriceUsd": 1.2,
+          "topPoolReserveUsd": 4990742.1157,
+          "volume24hUsd": 409066.590378461
+        },
+        {
+          "symbol": "USDY",
+          "mint": "A1KLoBrKBde8Ty9qtNQUtq3C2ortoC3u7twggz7sEto6",
+          "spotPriceUsd": 1.1500453771,
+          "source": "onchain",
+          "onchainPriceUsd": 1.1500453771,
+          "marketPriceUsd": 1.16,
+          "topPoolReserveUsd": 2915300.5789,
+          "volume24hUsd": 6127.3702917768
+        },
+        {
+          "symbol": "TSLAx",
+          "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "spotPriceUsd": 410.6687759808,
+          "source": "onchain",
+          "onchainPriceUsd": 410.6687759808,
+          "marketPriceUsd": 409.08,
+          "topPoolReserveUsd": 2029450.1643,
+          "volume24hUsd": 1878292.38220226
+        },
+        {
+          "symbol": "SPYx",
+          "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+          "spotPriceUsd": 732.825583866,
+          "source": "onchain",
+          "onchainPriceUsd": 732.825583866,
+          "marketPriceUsd": 726.27,
+          "topPoolReserveUsd": 2541683.2746665897,
+          "volume24hUsd": 4283825.81925871
+        },
+        {
+          "symbol": "QQQx",
+          "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+          "spotPriceUsd": 654.842441859,
+          "source": "onchain",
+          "onchainPriceUsd": 654.842441859,
+          "marketPriceUsd": 650.86,
+          "topPoolReserveUsd": 2312220.2849,
+          "volume24hUsd": 7530432.84436335
+        },
+        {
+          "symbol": "NVDAx",
+          "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+          "spotPriceUsd": 137.5684010751,
+          "source": "onchain",
+          "onchainPriceUsd": 137.5684010751,
+          "marketPriceUsd": 136.65,
+          "topPoolReserveUsd": 3986590.972377337,
+          "volume24hUsd": 8384669.6201895
+        },
+        {
+          "symbol": "GLDx",
+          "mint": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re",
+          "spotPriceUsd": 347.8534340426,
+          "source": "onchain",
+          "onchainPriceUsd": 347.8534340426,
+          "marketPriceUsd": 345.36,
+          "topPoolReserveUsd": 874766.2319902886,
+          "volume24hUsd": 1296569.18538727
+        },
+        {
+          "symbol": "XAUT0",
+          "mint": "AymATz4TCL9sWNEEV9Kvyz45CHVhDZ6kUgjTJPzLpU9P",
+          "spotPriceUsd": 3745.5345104802,
+          "source": "onchain",
+          "onchainPriceUsd": 3745.5345104802,
+          "marketPriceUsd": 3736.26,
+          "topPoolReserveUsd": 802128.9493754945,
+          "volume24hUsd": 892336.436966936
+        },
+        {
+          "symbol": "PAXG",
+          "mint": "5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW",
+          "spotPriceUsd": 3748.7534785109,
+          "source": "onchain",
+          "onchainPriceUsd": 3748.7534785109,
+          "marketPriceUsd": 3736.26,
+          "topPoolReserveUsd": 199565.5906387004,
+          "volume24hUsd": 355841.588728578
+        },
+        {
+          "symbol": "NVDAon",
+          "mint": "gEGtLTPNQ7jcg25zTetkbmF7teoDLcrfTnQfmn2ondo",
+          "spotPriceUsd": 125.8631705581,
+          "source": "onchain",
+          "onchainPriceUsd": 125.8631705581,
+          "marketPriceUsd": 136.65,
+          "topPoolReserveUsd": 1628.8987217894876,
+          "volume24hUsd": 29.082506414
+        },
+        {
+          "symbol": "SGOVon",
+          "mint": "HjrN6ChZK2QRL6hMXayjGPLFvxhgjwKEy135VRjondo",
+          "spotPriceUsd": 100.74,
+          "source": "rwas_markets",
+          "onchainPriceUsd": null,
+          "marketPriceUsd": 100.74,
+          "topPoolReserveUsd": 0,
+          "volume24hUsd": 0
+        },
+        {
+          "symbol": "NVDA",
+          "mint": "6yqHep7MGiy3tTkQv54BkjiATGdVszWZCp36j1VPCsF3",
+          "spotPriceUsd": 136.65,
+          "source": "rwas_markets",
+          "onchainPriceUsd": null,
+          "marketPriceUsd": 136.65,
+          "topPoolReserveUsd": null,
+          "volume24hUsd": null
+        },
+        {
+          "symbol": "USTB",
+          "mint": "CCz3SGVziFeLYk2xfEstkiqJfYkjaSWb2GCABYsVcjo2",
+          "spotPriceUsd": null,
+          "source": "none",
+          "onchainPriceUsd": null,
+          "marketPriceUsd": null,
+          "topPoolReserveUsd": null,
+          "volume24hUsd": null
+        },
+        {
+          "symbol": "OUSG",
+          "mint": "i7u4r16TcsJTgq1kAG8opmVZyVnAKBwLKu6ZPMwzxNc",
+          "spotPriceUsd": null,
+          "source": "none",
+          "onchainPriceUsd": null,
+          "marketPriceUsd": null,
+          "topPoolReserveUsd": null,
+          "volume24hUsd": null
+        },
+        {
+          "symbol": "USTBC",
+          "mint": "FctjQE1QqqbQvshpEsEWK1DKVwrTMfmJjjZFwa3npump",
+          "spotPriceUsd": null,
+          "source": "none",
+          "onchainPriceUsd": null,
+          "marketPriceUsd": null,
+          "topPoolReserveUsd": 1580.3648735485447,
+          "volume24hUsd": 0
+        }
+      ]
+    },
+    "assertion3_jupiterLadderAndTierClassification": {
+      "passed": true,
+      "routableMatches": true,
+      "unroutableMatches": true,
+      "rejectedMatchesStrict": false,
+      "exactTierMatches": 14,
+      "tierDrifts": [
+        {
+          "symbol": "PAXG",
+          "expectedTier": "Cliff",
+          "computedTier": "Tier2Capped",
+          "reason": "Passed $25k two-way; failed $100k buy (OK, impact=7732bps)"
+        }
+      ],
+      "pacerStatsAfterAssertion3": {
+        "concurrency": 1,
+        "minSpacingMs": 1150,
+        "totalRequests": 48,
+        "rateLimit429Count": 0,
+        "recovered429Count": 0,
+        "unrecovered429Count": 0
+      },
+      "tierMatrix": [
+        {
+          "symbol": "syrupUSDC",
+          "mint": "AvZZF1YaZDziPY2RCK4oJrRVrbN3mTD9NL24hPeaZeUj",
+          "issuer": "Maple",
+          "expectedTier": "Tier1Core",
+          "computedTier": "Tier1Core",
+          "tierMatchesExpected": true,
+          "classificationReason": "Passed $1k-$100k buy + $25k exit within <=250bps ceiling",
+          "tokenProgramLabel": "SPL",
+          "transferFeeBps": 0,
+          "spotPriceUsd": 1.1958066756,
+          "buyLadder": [
+            {
+              "side": "buy",
+              "targetUsd": 1000,
+              "status": "OK",
+              "inAmountRaw": "1000000000",
+              "outAmountRaw": "835573328",
+              "inUsd": 1000,
+              "outUsd": 999.18,
+              "jupiterPriceImpactBps": 0,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 8,
+              "effectiveImpactBps": 8,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Whirlpool"
+              ]
+            },
+            {
+              "side": "buy",
+              "targetUsd": 10000,
+              "status": "OK",
+              "inAmountRaw": "10000000000",
+              "outAmountRaw": "8355714397",
+              "inUsd": 10000,
+              "outUsd": 9991.82,
+              "jupiterPriceImpactBps": 0,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 8,
+              "effectiveImpactBps": 8,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Whirlpool"
+              ]
+            },
+            {
+              "side": "buy",
+              "targetUsd": 25000,
+              "status": "OK",
+              "inAmountRaw": "25000000000",
+              "outAmountRaw": "20889207316",
+              "inUsd": 25000,
+              "outUsd": 24979.45,
+              "jupiterPriceImpactBps": 0,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 8,
+              "effectiveImpactBps": 8,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Whirlpool"
+              ]
+            },
+            {
+              "side": "buy",
+              "targetUsd": 100000,
+              "status": "OK",
+              "inAmountRaw": "100000000000",
+              "outAmountRaw": "83555266215",
+              "inUsd": 100000,
+              "outUsd": 99915.95,
+              "jupiterPriceImpactBps": 0,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 8,
+              "effectiveImpactBps": 8,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Whirlpool",
+                "Manifest",
+                "Whirlpool"
+              ]
+            }
+          ],
+          "exit25k": {
+            "side": "exit",
+            "targetUsd": 25000,
+            "status": "OK",
+            "inAmountRaw": "20906389393",
+            "outAmountRaw": "25015247851",
+            "inUsd": 25000,
+            "outUsd": 25015.25,
+            "jupiterPriceImpactBps": 3,
+            "transferFeeBps": 0,
+            "executionShortfallVsSpotBps": 0,
+            "effectiveImpactBps": 3,
+            "passedCeiling": true,
+            "routeLabels": [
+              "Whirlpool",
+              "Whirlpool",
+              "Manifest"
+            ]
+          }
+        },
+        {
+          "symbol": "USDY",
+          "mint": "A1KLoBrKBde8Ty9qtNQUtq3C2ortoC3u7twggz7sEto6",
+          "issuer": "Ondo",
+          "expectedTier": "Tier1Core",
+          "computedTier": "Tier1Core",
+          "tierMatchesExpected": true,
+          "classificationReason": "Passed $1k-$100k buy + $25k exit within <=250bps ceiling",
+          "tokenProgramLabel": "SPL",
+          "transferFeeBps": 0,
+          "spotPriceUsd": 1.1500453771,
+          "buyLadder": [
+            {
+              "side": "buy",
+              "targetUsd": 1000,
+              "status": "OK",
+              "inAmountRaw": "1000000000",
+              "outAmountRaw": "865343032",
+              "inUsd": 1000,
+              "outUsd": 995.18,
+              "jupiterPriceImpactBps": 31,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 48,
+              "effectiveImpactBps": 48,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Whirlpool"
+              ]
+            },
+            {
+              "side": "buy",
+              "targetUsd": 10000,
+              "status": "OK",
+              "inAmountRaw": "10000000000",
+              "outAmountRaw": "8653147859",
+              "inUsd": 10000,
+              "outUsd": 9951.51,
+              "jupiterPriceImpactBps": 32,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 48,
+              "effectiveImpactBps": 48,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Whirlpool"
+              ]
+            },
+            {
+              "side": "buy",
+              "targetUsd": 25000,
+              "status": "OK",
+              "inAmountRaw": "25000000000",
+              "outAmountRaw": "21631692801",
+              "inUsd": 25000,
+              "outUsd": 24877.43,
+              "jupiterPriceImpactBps": 32,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 49,
+              "effectiveImpactBps": 49,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Whirlpool"
+              ]
+            },
+            {
+              "side": "buy",
+              "targetUsd": 100000,
+              "status": "OK",
+              "inAmountRaw": "100000000000",
+              "outAmountRaw": "86503241949",
+              "inUsd": 100000,
+              "outUsd": 99482.65,
+              "jupiterPriceImpactBps": 35,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 52,
+              "effectiveImpactBps": 52,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Whirlpool"
+              ]
+            }
+          ],
+          "exit25k": {
+            "side": "exit",
+            "targetUsd": 25000,
+            "status": "OK",
+            "inAmountRaw": "21738272678",
+            "outAmountRaw": "25038297463",
+            "inUsd": 25000,
+            "outUsd": 25038.3,
+            "jupiterPriceImpactBps": 1,
+            "transferFeeBps": 0,
+            "executionShortfallVsSpotBps": 0,
+            "effectiveImpactBps": 1,
+            "passedCeiling": true,
+            "routeLabels": [
+              "Whirlpool"
+            ]
+          }
+        },
+        {
+          "symbol": "TSLAx",
+          "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "issuer": "xStocks",
+          "expectedTier": "Tier1Core",
+          "computedTier": "Tier1Core",
+          "tierMatchesExpected": true,
+          "classificationReason": "Passed $1k-$100k buy + $25k exit within <=250bps ceiling",
+          "tokenProgramLabel": "Token-2022",
+          "transferFeeBps": 0,
+          "spotPriceUsd": 410.6687759808,
+          "buyLadder": [
+            {
+              "side": "buy",
+              "targetUsd": 1000,
+              "status": "OK",
+              "inAmountRaw": "1000000000",
+              "outAmountRaw": "244036498",
+              "inUsd": 1000,
+              "outUsd": 1002.18,
+              "jupiterPriceImpactBps": 0,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 0,
+              "effectiveImpactBps": 0,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Raydium CLMM"
+              ]
+            },
+            {
+              "side": "buy",
+              "targetUsd": 10000,
+              "status": "OK",
+              "inAmountRaw": "10000000000",
+              "outAmountRaw": "2439433331",
+              "inUsd": 10000,
+              "outUsd": 10017.99,
+              "jupiterPriceImpactBps": 0,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 0,
+              "effectiveImpactBps": 0,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Whirlpool",
+                "Raydium CLMM",
+                "Denali",
+                "Meteora DLMM"
+              ]
+            },
+            {
+              "side": "buy",
+              "targetUsd": 25000,
+              "status": "OK",
+              "inAmountRaw": "25000000000",
+              "outAmountRaw": "6096532899",
+              "inUsd": 25000,
+              "outUsd": 25036.56,
+              "jupiterPriceImpactBps": 0,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 0,
+              "effectiveImpactBps": 0,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Hadron",
+                "Raydium CLMM",
+                "Denali",
+                "Meteora DLMM"
+              ]
+            },
+            {
+              "side": "buy",
+              "targetUsd": 100000,
+              "status": "OK",
+              "inAmountRaw": "100000000000",
+              "outAmountRaw": "24269514784",
+              "inUsd": 100000,
+              "outUsd": 99667.32,
+              "jupiterPriceImpactBps": 21,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 33,
+              "effectiveImpactBps": 33,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Whirlpool",
+                "Denali",
+                "Meteora DLMM",
+                "Raydium CLMM"
+              ]
+            }
+          ],
+          "exit25k": {
+            "side": "exit",
+            "targetUsd": 25000,
+            "status": "OK",
+            "inAmountRaw": "6087631069",
+            "outAmountRaw": "24886607472",
+            "inUsd": 25000,
+            "outUsd": 24886.61,
+            "jupiterPriceImpactBps": 57,
+            "transferFeeBps": 0,
+            "executionShortfallVsSpotBps": 45,
+            "effectiveImpactBps": 57,
+            "passedCeiling": true,
+            "routeLabels": [
+              "Hadron",
+              "Meteora DLMM",
+              "Denali",
+              "Raydium CLMM"
+            ]
+          }
+        },
+        {
+          "symbol": "SPYx",
+          "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+          "issuer": "xStocks",
+          "expectedTier": "Tier1Core",
+          "computedTier": "Tier1Core",
+          "tierMatchesExpected": true,
+          "classificationReason": "Passed $1k-$100k buy + $25k exit within <=250bps ceiling",
+          "tokenProgramLabel": "Token-2022",
+          "transferFeeBps": 0,
+          "spotPriceUsd": 732.825583866,
+          "buyLadder": [
+            {
+              "side": "buy",
+              "targetUsd": 1000,
+              "status": "OK",
+              "inAmountRaw": "1000000000",
+              "outAmountRaw": "136643172",
+              "inUsd": 1000,
+              "outUsd": 1008.84,
+              "jupiterPriceImpactBps": 5,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 0,
+              "effectiveImpactBps": 5,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Raydium CLMM"
+              ]
+            },
+            {
+              "side": "buy",
+              "targetUsd": 10000,
+              "status": "OK",
+              "inAmountRaw": "10000000000",
+              "outAmountRaw": "1365828612",
+              "inUsd": 10000,
+              "outUsd": 10083.95,
+              "jupiterPriceImpactBps": 10,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 0,
+              "effectiveImpactBps": 10,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Byreal",
+                "Raydium CLMM",
+                "Raydium CLMM"
+              ]
+            },
+            {
+              "side": "buy",
+              "targetUsd": 25000,
+              "status": "OK",
+              "inAmountRaw": "25000000000",
+              "outAmountRaw": "3411803001",
+              "inUsd": 25000,
+              "outUsd": 25189.44,
+              "jupiterPriceImpactBps": 19,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 0,
+              "effectiveImpactBps": 19,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Raydium CLMM",
+                "Raydium CLMM",
+                "Byreal"
+              ]
+            },
+            {
+              "side": "buy",
+              "targetUsd": 100000,
+              "status": "OK",
+              "inAmountRaw": "100000000000",
+              "outAmountRaw": "13586812665",
+              "inUsd": 100000,
+              "outUsd": 100311.82,
+              "jupiterPriceImpactBps": 63,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 0,
+              "effectiveImpactBps": 63,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Byreal",
+                "Raydium CLMM",
+                "Raydium CLMM"
+              ]
+            }
+          ],
+          "exit25k": {
+            "side": "exit",
+            "targetUsd": 25000,
+            "status": "OK",
+            "inAmountRaw": "3386144477",
+            "outAmountRaw": "24703143856",
+            "inUsd": 25000,
+            "outUsd": 24703.14,
+            "jupiterPriceImpactBps": 25,
+            "transferFeeBps": 0,
+            "executionShortfallVsSpotBps": 119,
+            "effectiveImpactBps": 119,
+            "passedCeiling": true,
+            "routeLabels": [
+              "Raydium CLMM",
+              "Raydium CLMM",
+              "Byreal"
+            ]
+          }
+        },
+        {
+          "symbol": "QQQx",
+          "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+          "issuer": "xStocks",
+          "expectedTier": "Tier1Core",
+          "computedTier": "Tier1Core",
+          "tierMatchesExpected": true,
+          "classificationReason": "Passed $1k-$100k buy + $25k exit within <=250bps ceiling",
+          "tokenProgramLabel": "Token-2022",
+          "transferFeeBps": 0,
+          "spotPriceUsd": 654.842441859,
+          "buyLadder": [
+            {
+              "side": "buy",
+              "targetUsd": 1000,
+              "status": "OK",
+              "inAmountRaw": "1000000000",
+              "outAmountRaw": "153019405",
+              "inUsd": 1000,
+              "outUsd": 1005.5,
+              "jupiterPriceImpactBps": 0,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 0,
+              "effectiveImpactBps": 0,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Raydium CLMM"
+              ]
+            },
+            {
+              "side": "buy",
+              "targetUsd": 10000,
+              "status": "OK",
+              "inAmountRaw": "10000000000",
+              "outAmountRaw": "1528916475",
+              "inUsd": 10000,
+              "outUsd": 10046.6,
+              "jupiterPriceImpactBps": 0,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 0,
+              "effectiveImpactBps": 0,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Raydium CLMM",
+                "Whirlpool",
+                "Raydium CLMM",
+                "Byreal"
+              ]
+            },
+            {
+              "side": "buy",
+              "targetUsd": 25000,
+              "status": "OK",
+              "inAmountRaw": "25000000000",
+              "outAmountRaw": "3818710106",
+              "inUsd": 25000,
+              "outUsd": 25092.96,
+              "jupiterPriceImpactBps": 0,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 0,
+              "effectiveImpactBps": 0,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Meteora DLMM",
+                "Meteora DLMM",
+                "Whirlpool",
+                "Raydium CLMM"
+              ]
+            },
+            {
+              "side": "buy",
+              "targetUsd": 100000,
+              "status": "OK",
+              "inAmountRaw": "100000000000",
+              "outAmountRaw": "15161660439",
+              "inUsd": 100000,
+              "outUsd": 99628.12,
+              "jupiterPriceImpactBps": 64,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 37,
+              "effectiveImpactBps": 64,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Meteora DLMM",
+                "Meteora DLMM",
+                "Whirlpool",
+                "Raydium CLMM"
+              ]
+            }
+          ],
+          "exit25k": {
+            "side": "exit",
+            "targetUsd": 25000,
+            "status": "OK",
+            "inAmountRaw": "3804563371",
+            "outAmountRaw": "24748835249",
+            "inUsd": 25000,
+            "outUsd": 24748.84,
+            "jupiterPriceImpactBps": 74,
+            "transferFeeBps": 0,
+            "executionShortfallVsSpotBps": 100,
+            "effectiveImpactBps": 100,
+            "passedCeiling": true,
+            "routeLabels": [
+              "Byreal",
+              "Whirlpool",
+              "Raydium CLMM",
+              "Raydium CLMM"
+            ]
+          }
+        },
+        {
+          "symbol": "NVDAx",
+          "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+          "issuer": "xStocks",
+          "expectedTier": "Tier1Core",
+          "computedTier": "Tier1Core",
+          "tierMatchesExpected": true,
+          "classificationReason": "Passed $1k-$100k buy + $25k exit within <=250bps ceiling",
+          "tokenProgramLabel": "Token-2022",
+          "transferFeeBps": 0,
+          "spotPriceUsd": 137.5684010751,
+          "buyLadder": [
+            {
+              "side": "buy",
+              "targetUsd": 1000,
+              "status": "OK",
+              "inAmountRaw": "1000000000",
+              "outAmountRaw": "729532729",
+              "inUsd": 1000,
+              "outUsd": 1006.44,
+              "jupiterPriceImpactBps": 3,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 0,
+              "effectiveImpactBps": 3,
+              "passedCeiling": true,
+              "routeLabels": [
+                "GoonFi V2"
+              ]
+            },
+            {
+              "side": "buy",
+              "targetUsd": 10000,
+              "status": "OK",
+              "inAmountRaw": "10000000000",
+              "outAmountRaw": "7292249392",
+              "inUsd": 10000,
+              "outUsd": 10060.12,
+              "jupiterPriceImpactBps": 7,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 0,
+              "effectiveImpactBps": 7,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Meteora DLMM",
+                "GoonFi V2",
+                "Whirlpool"
+              ]
+            },
+            {
+              "side": "buy",
+              "targetUsd": 25000,
+              "status": "OK",
+              "inAmountRaw": "25000000000",
+              "outAmountRaw": "18206407697",
+              "inUsd": 25000,
+              "outUsd": 25116.9,
+              "jupiterPriceImpactBps": 20,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 0,
+              "effectiveImpactBps": 20,
+              "passedCeiling": true,
+              "routeLabels": [
+                "GoonFi V2",
+                "BisonFi",
+                "Raydium CLMM",
+                "Raydium CLMM"
+              ]
+            },
+            {
+              "side": "buy",
+              "targetUsd": 100000,
+              "status": "OK",
+              "inAmountRaw": "100000000000",
+              "outAmountRaw": "72094425413",
+              "inUsd": 100000,
+              "outUsd": 99458.84,
+              "jupiterPriceImpactBps": 120,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 54,
+              "effectiveImpactBps": 120,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Raydium CLMM",
+                "GoonFi V2",
+                "BisonFi",
+                "Raydium CLMM"
+              ]
+            }
+          ],
+          "exit25k": {
+            "side": "exit",
+            "targetUsd": 25000,
+            "status": "OK",
+            "inAmountRaw": "18121673077",
+            "outAmountRaw": "24809337407",
+            "inUsd": 25000,
+            "outUsd": 24809.34,
+            "jupiterPriceImpactBps": 10,
+            "transferFeeBps": 0,
+            "executionShortfallVsSpotBps": 76,
+            "effectiveImpactBps": 76,
+            "passedCeiling": true,
+            "routeLabels": [
+              "GoonFi V2",
+              "Raydium CLMM"
+            ]
+          }
+        },
+        {
+          "symbol": "GLDx",
+          "mint": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re",
+          "issuer": "xStocks",
+          "expectedTier": "Tier2Capped",
+          "computedTier": "Tier2Capped",
+          "tierMatchesExpected": true,
+          "classificationReason": "Passed through $100k buy + $25k exit; commodity cap $25000",
+          "tokenProgramLabel": "Token-2022",
+          "transferFeeBps": 0,
+          "spotPriceUsd": 347.8534340426,
+          "buyLadder": [
+            {
+              "side": "buy",
+              "targetUsd": 1000,
+              "status": "OK",
+              "inAmountRaw": "1000000000",
+              "outAmountRaw": "289371258",
+              "inUsd": 1000,
+              "outUsd": 1006.59,
+              "jupiterPriceImpactBps": 11,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 0,
+              "effectiveImpactBps": 11,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Whirlpool"
+              ]
+            },
+            {
+              "side": "buy",
+              "targetUsd": 10000,
+              "status": "OK",
+              "inAmountRaw": "10000000000",
+              "outAmountRaw": "2887925972",
+              "inUsd": 10000,
+              "outUsd": 10045.75,
+              "jupiterPriceImpactBps": 31,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 0,
+              "effectiveImpactBps": 31,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Raydium CLMM",
+                "BisonFi",
+                "Whirlpool",
+                "Whirlpool"
+              ]
+            },
+            {
+              "side": "buy",
+              "targetUsd": 25000,
+              "status": "OK",
+              "inAmountRaw": "25000000000",
+              "outAmountRaw": "7193992827",
+              "inUsd": 25000,
+              "outUsd": 25024.55,
+              "jupiterPriceImpactBps": 67,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 0,
+              "effectiveImpactBps": 67,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Raydium CLMM",
+                "Whirlpool",
+                "BisonFi",
+                "Whirlpool"
+              ]
+            },
+            {
+              "side": "buy",
+              "targetUsd": 100000,
+              "status": "OK",
+              "inAmountRaw": "100000000000",
+              "outAmountRaw": "28267842054",
+              "inUsd": 100000,
+              "outUsd": 98330.66,
+              "jupiterPriceImpactBps": 242,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 167,
+              "effectiveImpactBps": 242,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Raydium CLMM",
+                "BisonFi",
+                "Meteora DLMM",
+                "Whirlpool"
+              ]
+            }
+          ],
+          "exit25k": {
+            "side": "exit",
+            "targetUsd": 25000,
+            "status": "OK",
+            "inAmountRaw": "7186934942",
+            "outAmountRaw": "24643709243",
+            "inUsd": 25000,
+            "outUsd": 24643.71,
+            "jupiterPriceImpactBps": 66,
+            "transferFeeBps": 0,
+            "executionShortfallVsSpotBps": 143,
+            "effectiveImpactBps": 143,
+            "passedCeiling": true,
+            "routeLabels": [
+              "Raydium CLMM",
+              "Whirlpool",
+              "Meteora DLMM",
+              "BisonFi"
+            ]
+          }
+        },
+        {
+          "symbol": "XAUT0",
+          "mint": "AymATz4TCL9sWNEEV9Kvyz45CHVhDZ6kUgjTJPzLpU9P",
+          "issuer": "Tether",
+          "expectedTier": "Tier2Capped",
+          "computedTier": "Tier2Capped",
+          "tierMatchesExpected": true,
+          "classificationReason": "Passed $25k two-way; failed $100k buy (299bps) + commodity cap $25000",
+          "tokenProgramLabel": "SPL",
+          "transferFeeBps": 0,
+          "spotPriceUsd": 3745.5345104802,
+          "buyLadder": [
+            {
+              "side": "buy",
+              "targetUsd": 1000,
+              "status": "OK",
+              "inAmountRaw": "1000000000",
+              "outAmountRaw": "267372",
+              "inUsd": 1000,
+              "outUsd": 1001.45,
+              "jupiterPriceImpactBps": 10,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 0,
+              "effectiveImpactBps": 10,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Whirlpool",
+                "Raydium CLMM"
+              ]
+            },
+            {
+              "side": "buy",
+              "targetUsd": 10000,
+              "status": "OK",
+              "inAmountRaw": "10000000000",
+              "outAmountRaw": "2666215",
+              "inUsd": 10000,
+              "outUsd": 9986.4,
+              "jupiterPriceImpactBps": 38,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 14,
+              "effectiveImpactBps": 38,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Deriverse",
+                "Meteora DLMM Pro",
+                "Whirlpool",
+                "Raydium CLMM"
+              ]
+            },
+            {
+              "side": "buy",
+              "targetUsd": 25000,
+              "status": "OK",
+              "inAmountRaw": "25000000000",
+              "outAmountRaw": "6629061",
+              "inUsd": 25000,
+              "outUsd": 24829.38,
+              "jupiterPriceImpactBps": 92,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 68,
+              "effectiveImpactBps": 92,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Raydium CLMM",
+                "Whirlpool",
+                "Whirlpool",
+                "Whirlpool"
+              ]
+            },
+            {
+              "side": "buy",
+              "targetUsd": 100000,
+              "status": "OK",
+              "inAmountRaw": "100000000000",
+              "outAmountRaw": "25962905",
+              "inUsd": 100000,
+              "outUsd": 97244.96,
+              "jupiterPriceImpactBps": 299,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 276,
+              "effectiveImpactBps": 299,
+              "passedCeiling": false,
+              "routeLabels": [
+                "Saber",
+                "Meteora DLMM Pro",
+                "Raydium CLMM",
+                "Raydium CLMM"
+              ]
+            }
+          ],
+          "exit25k": {
+            "side": "exit",
+            "targetUsd": 25000,
+            "status": "OK",
+            "inAmountRaw": "6674614",
+            "outAmountRaw": "24663142367",
+            "inUsd": 25000,
+            "outUsd": 24663.14,
+            "jupiterPriceImpactBps": 111,
+            "transferFeeBps": 0,
+            "executionShortfallVsSpotBps": 135,
+            "effectiveImpactBps": 135,
+            "passedCeiling": true,
+            "routeLabels": [
+              "Meteora DLMM",
+              "Meteora DLMM Pro",
+              "Manifest"
+            ]
+          }
+        },
+        {
+          "symbol": "PAXG",
+          "mint": "5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW",
+          "issuer": "Paxos",
+          "expectedTier": "Cliff",
+          "computedTier": "Tier2Capped",
+          "tierMatchesExpected": false,
+          "classificationReason": "Passed $25k two-way; failed $100k buy (OK, impact=7732bps)",
+          "tokenProgramLabel": "Token-2022",
+          "transferFeeBps": 0,
+          "spotPriceUsd": 3748.7534785109,
+          "buyLadder": [
+            {
+              "side": "buy",
+              "targetUsd": 1000,
+              "status": "OK",
+              "inAmountRaw": "1000000000",
+              "outAmountRaw": "267216",
+              "inUsd": 1000,
+              "outUsd": 1001.73,
+              "jupiterPriceImpactBps": 9,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 0,
+              "effectiveImpactBps": 9,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Whirlpool",
+                "Whirlpool"
+              ]
+            },
+            {
+              "side": "buy",
+              "targetUsd": 10000,
+              "status": "OK",
+              "inAmountRaw": "10000000000",
+              "outAmountRaw": "2665128",
+              "inUsd": 10000,
+              "outUsd": 9990.91,
+              "jupiterPriceImpactBps": 35,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 9,
+              "effectiveImpactBps": 35,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Raydium CLMM",
+                "Whirlpool",
+                "Whirlpool"
+              ]
+            },
+            {
+              "side": "buy",
+              "targetUsd": 25000,
+              "status": "OK",
+              "inAmountRaw": "25000000000",
+              "outAmountRaw": "6633784",
+              "inUsd": 25000,
+              "outUsd": 24868.42,
+              "jupiterPriceImpactBps": 78,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 53,
+              "effectiveImpactBps": 78,
+              "passedCeiling": true,
+              "routeLabels": [
+                "Whirlpool",
+                "Whirlpool",
+                "Raydium CLMM",
+                "Whirlpool"
+              ]
+            },
+            {
+              "side": "buy",
+              "targetUsd": 100000,
+              "status": "OK",
+              "inAmountRaw": "100000000000",
+              "outAmountRaw": "6064618",
+              "inUsd": 100000,
+              "outUsd": 22734.76,
+              "jupiterPriceImpactBps": 7732,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 7727,
+              "effectiveImpactBps": 7732,
+              "passedCeiling": false,
+              "routeLabels": [
+                "Raydium",
+                "Byreal",
+                "Whirlpool"
+              ]
+            }
+          ],
+          "exit25k": {
+            "side": "exit",
+            "targetUsd": 25000,
+            "status": "OK",
+            "inAmountRaw": "6668883",
+            "outAmountRaw": "24610224762",
+            "inUsd": 25000,
+            "outUsd": 24610.22,
+            "jupiterPriceImpactBps": 130,
+            "transferFeeBps": 0,
+            "executionShortfallVsSpotBps": 156,
+            "effectiveImpactBps": 156,
+            "passedCeiling": true,
+            "routeLabels": [
+              "Whirlpool",
+              "Raydium CLMM",
+              "Whirlpool",
+              "Raydium CLMM"
+            ]
+          }
+        },
+        {
+          "symbol": "NVDAon",
+          "mint": "gEGtLTPNQ7jcg25zTetkbmF7teoDLcrfTnQfmn2ondo",
+          "issuer": "Ondo",
+          "expectedTier": "Cliff",
+          "computedTier": "Cliff",
+          "tierMatchesExpected": true,
+          "classificationReason": "Failed $10k buy (SHORT_CIRCUITED, impact=n/abps)",
+          "tokenProgramLabel": "Token-2022",
+          "transferFeeBps": 0,
+          "spotPriceUsd": 125.8631705581,
+          "buyLadder": [
+            {
+              "side": "buy",
+              "targetUsd": 1000,
+              "status": "OK",
+              "inAmountRaw": "1000000000",
+              "outAmountRaw": "1998821163",
+              "inUsd": 1000,
+              "outUsd": 252.29,
+              "jupiterPriceImpactBps": 7192,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 7477,
+              "effectiveImpactBps": 7477,
+              "passedCeiling": false,
+              "routeLabels": [
+                "Manifest"
+              ]
+            },
+            {
+              "side": "buy",
+              "targetUsd": 10000,
+              "status": "SHORT_CIRCUITED",
+              "note": "Short-circuited after 7477bps >= 2500bps at $1000"
+            },
+            {
+              "side": "buy",
+              "targetUsd": 25000,
+              "status": "SHORT_CIRCUITED",
+              "note": "Short-circuited after 7477bps >= 2500bps at $1000"
+            },
+            {
+              "side": "buy",
+              "targetUsd": 100000,
+              "status": "SHORT_CIRCUITED",
+              "note": "Short-circuited after 7477bps >= 2500bps at $1000"
+            }
+          ],
+          "exit25k": {
+            "side": "exit",
+            "targetUsd": 25000,
+            "status": "SHORT_CIRCUITED",
+            "note": "Skipped because $25k buy did not pass ceiling"
+          }
+        },
+        {
+          "symbol": "SGOVon",
+          "mint": "HjrN6ChZK2QRL6hMXayjGPLFvxhgjwKEy135VRjondo",
+          "issuer": "Ondo",
+          "expectedTier": "Cliff",
+          "computedTier": "Cliff",
+          "tierMatchesExpected": true,
+          "classificationReason": "Failed $10k buy (SHORT_CIRCUITED, impact=n/abps)",
+          "tokenProgramLabel": "Token-2022",
+          "transferFeeBps": 0,
+          "spotPriceUsd": 100.74,
+          "buyLadder": [
+            {
+              "side": "buy",
+              "targetUsd": 1000,
+              "status": "OK",
+              "inAmountRaw": "1000000000",
+              "outAmountRaw": "214266325",
+              "inUsd": 1000,
+              "outUsd": 22.19,
+              "jupiterPriceImpactBps": 9779,
+              "transferFeeBps": 0,
+              "executionShortfallVsSpotBps": 9778,
+              "effectiveImpactBps": 9779,
+              "passedCeiling": false,
+              "routeLabels": [
+                "Manifest"
+              ]
+            },
+            {
+              "side": "buy",
+              "targetUsd": 10000,
+              "status": "SHORT_CIRCUITED",
+              "note": "Short-circuited after 9779bps >= 2500bps at $1000"
+            },
+            {
+              "side": "buy",
+              "targetUsd": 25000,
+              "status": "SHORT_CIRCUITED",
+              "note": "Short-circuited after 9779bps >= 2500bps at $1000"
+            },
+            {
+              "side": "buy",
+              "targetUsd": 100000,
+              "status": "SHORT_CIRCUITED",
+              "note": "Short-circuited after 9779bps >= 2500bps at $1000"
+            }
+          ],
+          "exit25k": {
+            "side": "exit",
+            "targetUsd": 25000,
+            "status": "SHORT_CIRCUITED",
+            "note": "Skipped because $25k buy did not pass ceiling"
+          }
+        },
+        {
+          "symbol": "NVDA",
+          "mint": "6yqHep7MGiy3tTkQv54BkjiATGdVszWZCp36j1VPCsF3",
+          "issuer": "Securitize",
+          "expectedTier": "Unroutable",
+          "computedTier": "Unroutable",
+          "tierMatchesExpected": true,
+          "classificationReason": "Token-2022 DefaultAccountState is Frozen",
+          "tokenProgramLabel": "Token-2022",
+          "transferFeeBps": 0,
+          "spotPriceUsd": 136.65,
+          "buyLadder": [
+            {
+              "side": "buy",
+              "targetUsd": 1000,
+              "status": "SHORT_CIRCUITED",
+              "note": "DefaultAccountState Frozen"
+            },
+            {
+              "side": "buy",
+              "targetUsd": 10000,
+              "status": "SHORT_CIRCUITED",
+              "note": "DefaultAccountState Frozen"
+            },
+            {
+              "side": "buy",
+              "targetUsd": 25000,
+              "status": "SHORT_CIRCUITED",
+              "note": "DefaultAccountState Frozen"
+            },
+            {
+              "side": "buy",
+              "targetUsd": 100000,
+              "status": "SHORT_CIRCUITED",
+              "note": "DefaultAccountState Frozen"
+            }
+          ],
+          "exit25k": {
+            "side": "exit",
+            "targetUsd": 25000,
+            "status": "SHORT_CIRCUITED",
+            "note": "DefaultAccountState Frozen"
+          }
+        },
+        {
+          "symbol": "USTB",
+          "mint": "CCz3SGVziFeLYk2xfEstkiqJfYkjaSWb2GCABYsVcjo2",
+          "issuer": "Superstate",
+          "expectedTier": "Unroutable",
+          "computedTier": "Unroutable",
+          "tierMatchesExpected": true,
+          "classificationReason": "Token-2022 DefaultAccountState is Frozen",
+          "tokenProgramLabel": "Token-2022",
+          "transferFeeBps": 0,
+          "spotPriceUsd": null,
+          "buyLadder": [
+            {
+              "side": "buy",
+              "targetUsd": 1000,
+              "status": "SHORT_CIRCUITED",
+              "note": "DefaultAccountState Frozen"
+            },
+            {
+              "side": "buy",
+              "targetUsd": 10000,
+              "status": "SHORT_CIRCUITED",
+              "note": "DefaultAccountState Frozen"
+            },
+            {
+              "side": "buy",
+              "targetUsd": 25000,
+              "status": "SHORT_CIRCUITED",
+              "note": "DefaultAccountState Frozen"
+            },
+            {
+              "side": "buy",
+              "targetUsd": 100000,
+              "status": "SHORT_CIRCUITED",
+              "note": "DefaultAccountState Frozen"
+            }
+          ],
+          "exit25k": {
+            "side": "exit",
+            "targetUsd": 25000,
+            "status": "SHORT_CIRCUITED",
+            "note": "DefaultAccountState Frozen"
+          }
+        },
+        {
+          "symbol": "OUSG",
+          "mint": "i7u4r16TcsJTgq1kAG8opmVZyVnAKBwLKu6ZPMwzxNc",
+          "issuer": "Ondo",
+          "expectedTier": "Unroutable",
+          "computedTier": "Unroutable",
+          "tierMatchesExpected": true,
+          "classificationReason": "NO_ROUTES at $1,000 buy probe",
+          "tokenProgramLabel": "SPL",
+          "transferFeeBps": 0,
+          "spotPriceUsd": null,
+          "buyLadder": [
+            {
+              "side": "buy",
+              "targetUsd": 1000,
+              "status": "NO_ROUTES",
+              "inAmountRaw": "1000000000",
+              "inUsd": 1000,
+              "note": "HTTP 400: {\"error\":\"The token i7u4r16TcsJTgq1kAG8opmVZyVnAKBwLKu6ZPMwzxNc is not tradable\",\"errorCode\":\"TOKEN_NOT_TRADABLE\"}"
+            },
+            {
+              "side": "buy",
+              "targetUsd": 10000,
+              "status": "SHORT_CIRCUITED",
+              "note": "Short-circuited after NO_ROUTES at $1000"
+            },
+            {
+              "side": "buy",
+              "targetUsd": 25000,
+              "status": "SHORT_CIRCUITED",
+              "note": "Short-circuited after NO_ROUTES at $1000"
+            },
+            {
+              "side": "buy",
+              "targetUsd": 100000,
+              "status": "SHORT_CIRCUITED",
+              "note": "Short-circuited after NO_ROUTES at $1000"
+            }
+          ],
+          "exit25k": {
+            "side": "exit",
+            "targetUsd": 25000,
+            "status": "SHORT_CIRCUITED",
+            "note": "Skipped because $25k buy did not pass ceiling"
+          }
+        },
+        {
+          "symbol": "USTBC",
+          "mint": "FctjQE1QqqbQvshpEsEWK1DKVwrTMfmJjjZFwa3npump",
+          "issuer": "Unverified",
+          "expectedTier": "Unroutable",
+          "computedTier": "Unroutable",
+          "tierMatchesExpected": true,
+          "classificationReason": "Spoof Risk flagged on unverified mint",
+          "tokenProgramLabel": "Token-2022",
+          "transferFeeBps": 0,
+          "spotPriceUsd": null,
+          "buyLadder": [
+            {
+              "side": "buy",
+              "targetUsd": 1000,
+              "status": "SHORT_CIRCUITED",
+              "note": "Spoof Risk"
+            },
+            {
+              "side": "buy",
+              "targetUsd": 10000,
+              "status": "SHORT_CIRCUITED",
+              "note": "Spoof Risk"
+            },
+            {
+              "side": "buy",
+              "targetUsd": 25000,
+              "status": "SHORT_CIRCUITED",
+              "note": "Spoof Risk"
+            },
+            {
+              "side": "buy",
+              "targetUsd": 100000,
+              "status": "SHORT_CIRCUITED",
+              "note": "Spoof Risk"
+            }
+          ],
+          "exit25k": {
+            "side": "exit",
+            "targetUsd": 25000,
+            "status": "SHORT_CIRCUITED",
+            "note": "Spoof Risk"
+          }
+        }
+      ]
+    },
+    "assertion4_whalePresets": {
+      "passed": true,
+      "totalCandidatesChecked": 40,
+      "validSystemWalletCount": 28,
+      "walletBalanceSchemaKeys": [
+        "address",
+        "balance",
+        "balance_raw",
+        "coingecko_coin_id",
+        "decimals",
+        "h24_price_change_percentage",
+        "name",
+        "network",
+        "price_usd",
+        "symbol",
+        "token_type",
+        "total_reserve_in_usd",
+        "value_usd"
+      ],
+      "presets": [
+        {
+          "label": "Whale Preset #1",
+          "address": "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY",
+          "solBalance": 1716.049679,
+          "solLamports": "1716049678842",
+          "analyzedNavUsd": 148590.38,
+          "pricedNonStableCount": 49,
+          "topHoldings": [
+            {
+              "mint": "So11111111111111111111111111111111111111112",
+              "symbol": "SOL",
+              "balanceUi": 1716.049679,
+              "priceUsd": 61.213484,
+              "spotValueUsd": 105045.38,
+              "isStable": false,
+              "isSol": true
+            },
+            {
+              "mint": "skDGuSDyKYGbYTWnMCNcPeDd4vHUxAsMNVVxxUfpump",
+              "symbol": "ADA",
+              "balanceUi": 202047545.918584,
+              "priceUsd": 0.000132,
+              "spotValueUsd": 26625.34,
+              "isStable": false,
+              "isSol": false
+            },
+            {
+              "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+              "symbol": "SPCX",
+              "balanceUi": 44.510305,
+              "priceUsd": 131.168952,
+              "spotValueUsd": 5838.37,
+              "isStable": false,
+              "isSol": false
+            },
+            {
+              "mint": "FMY5HjpXemw6pwRZQRQgdvwLorcYSyXEukVpLnM9pump",
+              "symbol": "MemeLife",
+              "balanceUi": 300000000,
+              "priceUsd": 0.000014,
+              "spotValueUsd": 4193.04,
+              "isStable": false,
+              "isSol": false
+            },
+            {
+              "mint": "MsGDybWRSNdNXkdDZhEksgzugT5CbVWUG2wkhwgpump",
+              "symbol": "MeiMei",
+              "balanceUi": 6771444.695687,
+              "priceUsd": 0.000481,
+              "spotValueUsd": 3254.52,
+              "isStable": false,
+              "isSol": false
+            },
+            {
+              "mint": "BRUV9DjBeDZRamtWjhzQEH5roosnBApPhfqS1HQ23Xgy",
+              "symbol": "BRUV",
+              "balanceUi": 4761000000000,
+              "priceUsd": 0,
+              "spotValueUsd": 3071.83,
+              "isStable": false,
+              "isSol": false
+            },
+            {
+              "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "symbol": "USDC",
+              "balanceUi": 561.398067,
+              "priceUsd": 1.000892,
+              "spotValueUsd": 561.9,
+              "isStable": true,
+              "isSol": false
+            }
+          ]
+        },
+        {
+          "label": "Whale Preset #2",
+          "address": "GBrURzmtWujJRTA3Bkvo7ZgWuZYLMMwPCwre7BejJXnK",
+          "solBalance": 357122.169826,
+          "solLamports": "357122169826376",
+          "analyzedNavUsd": 28845549.4,
+          "pricedNonStableCount": 31,
+          "topHoldings": [
+            {
+              "mint": "So11111111111111111111111111111111111111112",
+              "symbol": "SOL",
+              "balanceUi": 357122.169826,
+              "priceUsd": 61.213484,
+              "spotValueUsd": 21860692.11,
+              "isStable": false,
+              "isSol": true
+            },
+            {
+              "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+              "symbol": "Bonk",
+              "balanceUi": 986434345526.5701,
+              "priceUsd": 0.000002,
+              "spotValueUsd": 1921203.25,
+              "isStable": false,
+              "isSol": false
+            },
+            {
+              "mint": "rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof",
+              "symbol": "RENDER",
+              "balanceUi": 1732332.935344,
+              "priceUsd": 1.091256,
+              "spotValueUsd": 1890419.32,
+              "isStable": false,
+              "isSol": false
+            },
+            {
+              "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+              "symbol": "$WIF",
+              "balanceUi": 10410239.847372,
+              "priceUsd": 0.126343,
+              "spotValueUsd": 1315259.11,
+              "isStable": false,
+              "isSol": false
+            },
+            {
+              "mint": "2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+              "symbol": "Pnut",
+              "balanceUi": 46818858.511078,
+              "priceUsd": 0.023922,
+              "spotValueUsd": 1119978.15,
+              "isStable": false,
+              "isSol": false
+            },
+            {
+              "mint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+              "symbol": "TRUMP",
+              "balanceUi": 984211.55004,
+              "priceUsd": 0.749836,
+              "spotValueUsd": 737997.46,
+              "isStable": false,
+              "isSol": false
+            }
+          ]
+        },
+        {
+          "label": "Whale Preset #3",
+          "address": "CJjCPXBnSt6wRoyi7wzcMj5NbWvmPtzxE2JpWDMTRxj4",
+          "solBalance": 337406.906968,
+          "solLamports": "337406906968377",
+          "analyzedNavUsd": 25615665.84,
+          "pricedNonStableCount": 3,
+          "topHoldings": [
+            {
+              "mint": "So11111111111111111111111111111111111111112",
+              "symbol": "SOL",
+              "balanceUi": 337406.906968,
+              "priceUsd": 61.213484,
+              "spotValueUsd": 20653852.19,
+              "isStable": false,
+              "isSol": true
+            },
+            {
+              "mint": "rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof",
+              "symbol": "RENDER",
+              "balanceUi": 3111964.593634,
+              "priceUsd": 1.095459,
+              "spotValueUsd": 3409029.72,
+              "isStable": false,
+              "isSol": false
+            },
+            {
+              "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+              "symbol": "Bonk",
+              "balanceUi": 797156260226.6797,
+              "priceUsd": 0.000002,
+              "spotValueUsd": 1552783.93,
+              "isStable": false,
+              "isSol": false
+            }
+          ]
+        }
+      ]
+    },
+    "assertion5_liveSwapSimulationAndV1Read": {
+      "passed": true,
+      "walletUsed": "GBrURzmtWujJRTA3Bkvo7ZgWuZYLMMwPCwre7BejJXnK",
+      "legs": [
+        {
+          "legLabel": "Leg A (SPL RWA)",
+          "tokenProgramLabel": "SPL",
+          "inputMint": "So11111111111111111111111111111111111111112",
+          "outputMint": "A1KLoBrKBde8Ty9qtNQUtq3C2ortoC3u7twggz7sEto6",
+          "outputSymbol": "USDY",
+          "inputLamports": "8081461128",
+          "quotedOutAmountRaw": "431828600",
+          "destAta": "Az4Hi96RRqhZ417mJQuHVvuzEPxcfSKpYfynw96ZWk5Y",
+          "preDestBalanceRaw": "0",
+          "postDestBalanceRaw": "431795718",
+          "deltaDestBalanceRaw": "431795718",
+          "deltaOffset64Raw": "431795718",
+          "deltaMatchesOffset64": true,
+          "err": null,
+          "unitsConsumed": 140758,
+          "postTokenBalancesReturned": true,
+          "postTokenBalancesCount": 8,
+          "accountsReturnedCount": 2,
+          "innerInstructionsCount": 3
+        },
+        {
+          "legLabel": "Leg B (Token-2022 RWA)",
+          "tokenProgramLabel": "Token-2022",
+          "inputMint": "So11111111111111111111111111111111111111112",
+          "outputMint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+          "outputSymbol": "NVDAx",
+          "inputLamports": "8081461128",
+          "quotedOutAmountRaw": "363806509",
+          "destAta": "HjW3XJvKnNgq3fG9TWMbkvuCJkFkxMkCnL8AUnArp7pv",
+          "preDestBalanceRaw": "0",
+          "postDestBalanceRaw": "363568341",
+          "deltaDestBalanceRaw": "363568341",
+          "deltaOffset64Raw": "363568341",
+          "deltaMatchesOffset64": true,
+          "err": null,
+          "unitsConsumed": 199407,
+          "postTokenBalancesReturned": true,
+          "postTokenBalancesCount": 6,
+          "accountsReturnedCount": 2,
+          "innerInstructionsCount": 4
+        }
+      ],
+      "v1ReadCheck": {
+        "passed": true,
+        "signature": "4tCxNLh9NWFi6DnuhCYV4oaRaot8Pc8o21WAN7nRvjzqHgDdkb6Lwju1P9EeqfikVUhPU1F9Dhj7TWxeGoZwrwZf",
+        "version": 0,
+        "slot": "470866960",
+        "blockTime": "1794990275"
+      }
+    }
+  }
+}

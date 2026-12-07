@@ -1,0 +1,23 @@
+{
+  "name": "trueliq",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "crucible": "node scripts/crucible.ts",
+    "check:machine": "pnpm --filter @trueliq/rebalance-machine check",
+    "mutate:machine": "pnpm --filter @trueliq/rebalance-machine exec vibestack mutate spec/index.md",
+    "build:web": "pnpm --filter @trueliq/web build",
+    "typecheck:api": "pnpm --filter @trueliq/api typecheck"
+  },
+  "devDependencies": {
+    "@solana-program/token": "^0.18.0",
+    "@solana-program/token-2022": "^0.20.2",
+    "@solana/kit": "^8.4.0",
+    "@types/node": "^26.6.6",
+    "typescript": "6.0.3"
+  }
+}

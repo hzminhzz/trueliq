@@ -1,0 +1,26 @@
+{
+  "name": "@trueliq/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.ts",
+    "start": "node src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@effect/platform-node": "4.1.1",
+    "@solana-program/token": "^0.18.0",
+    "@solana-program/token-2022": "^0.20.2",
+    "@solana/kit": "^8.4.0",
+    "@trueliq/rebalance-machine": "workspace:*",
+    "effect": "4.1.1"
+  },
+  "devDependencies": {
+    "@effect/vitest": "4.1.1",
+    "@types/node": "^26.6.6",
+    "typescript": "6.0.3",
+    "vitest": "5.1.0"
+  }
+}

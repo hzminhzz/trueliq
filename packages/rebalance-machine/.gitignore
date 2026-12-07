@@ -1,0 +1,29 @@
+# vibestack:start
+node_modules/
+dist/
+test/__traces__/
+gen/
+.spec-cache/
+.studio/
+.cache/
+.worktrees/
+.env
+.env.*
+!.env.example
+/.claude/skills
+/.claude/settings.json
+/.claude/settings.local.json
+/.claude/worktrees/
+/CLAUDE.md
+/.codex/skills
+/.cursor/skills
+/.droid/skills
+/.factory/skills
+/.gemini/skills
+/.grok/skills
+/.grokbot/skills
+/.muse/skills
+/.t3/skills
+/.muse/worktrees/
+/.worktrees.json*
+# vibestack:end
