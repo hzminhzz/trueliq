@@ -3,5 +3,7 @@ packages:
   - apps/*
 
 allowBuilds:
+  esbuild: true
+  workerd: true
   protobufjs: false
   dprint: false

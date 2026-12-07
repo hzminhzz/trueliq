@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local `wrangler dev` (NEVER commit .dev.vars).
+# In production, set strictly via `wrangler secret put <NAME>`.
+
+COINGECKO_API_KEY=
+SOLANA_RPC_URL=https://api.mainnet-beta.solana.com
+JUPITER_API_KEY=

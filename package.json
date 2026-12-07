@@ -8,10 +8,14 @@
   },
   "scripts": {
     "crucible": "node scripts/crucible.ts",
+    "benchmark": "node scripts/benchmark.ts",
     "check:machine": "pnpm --filter @trueliq/rebalance-machine check",
     "mutate:machine": "pnpm --filter @trueliq/rebalance-machine exec vibestack mutate spec/index.md",
     "build:web": "pnpm --filter @trueliq/web build",
-    "typecheck:api": "pnpm --filter @trueliq/api typecheck"
+    "typecheck:api": "pnpm --filter @trueliq/api typecheck",
+    "typecheck:worker": "pnpm --filter @trueliq/api typecheck:worker",
+    "deploy:api:dry-run": "pnpm --filter @trueliq/api deploy:dry-run",
+    "test:api": "pnpm --filter @trueliq/api test"
   },
   "devDependencies": {
     "@solana-program/token": "^0.18.0",

@@ -1,0 +1,1172 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-07T07:26:23.421Z",
+  "attribution": "Data by CoinGecko API",
+  "network": "solana-mainnet",
+  "epoch": "1107",
+  "slot": "478501569",
+  "rpcBatchCalls": {
+    "getEpochInfo": 1,
+    "getMultipleAccounts": 1
+  },
+  "pacerStats": {
+    "concurrency": 1,
+    "minSpacingMs": 1150,
+    "totalRequests": 10,
+    "rateLimit429Count": 0,
+    "recovered429Count": 0,
+    "unrecovered429Count": 0
+  },
+  "coingeckoRequests": 1,
+  "phantomLiquidityBenchmark": {
+    "filterQuery": "/onchain/pools/megafilter?networks=solana&checks=good_gt_score&reserve_in_usd_min=50000&h24_volume_usd_min=50000&sort=h24_volume_usd_desc&include=base_token&page=1",
+    "tradeSizeUsd": 25000,
+    "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "summary": {
+      "poolCount": 10,
+      "tradeSizeUsd": 25000,
+      "totalSpotValueUsd": 250000,
+      "totalExecutableValueUsd": 211422.33,
+      "totalPhantomHaircutUsd": 38628.65,
+      "aggregateHaircutBps": 1545,
+      "medianHaircutUsd": 71.92,
+      "medianHaircutBps": 29,
+      "meanHaircutUsd": 3862.86,
+      "meanHaircutBps": 1545,
+      "maxHaircutUsd": 25000,
+      "maxHaircutBps": 10000,
+      "maxHaircutSymbol": "Bitcoiner",
+      "minHaircutUsd": 0,
+      "minHaircutBps": 0,
+      "statusCounts": {
+        "Liquid": 8,
+        "PositiveSpread": 1,
+        "SevereHaircut": 0,
+        "Stranded": 1
+      }
+    },
+    "pools": [
+      {
+        "rank": 1,
+        "symbol": "cbBTC",
+        "name": "Coinbase Wrapped BTC",
+        "baseTokenMint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+        "poolAddress": "HxA6SKW5qA4o12fjVgTpXdq2YnZ5Zv1s7SB4FFomsyLM",
+        "poolName": "cbBTC / USDC",
+        "dex": "orca",
+        "spotPriceUsd": 47977.5174451035,
+        "poolReserveUsd": 2877989.4,
+        "h24VolumeUsd": 20885505.86,
+        "tokenProgramLabel": "SPL",
+        "decimals": 8,
+        "scaledUiAmountMultiplier": 1,
+        "transferFeeBps": 0,
+        "inAmountRaw": "52107740",
+        "outAmountRaw": "25050983349",
+        "quoteStatus": "OK",
+        "spotValueUsd": 25000,
+        "executableValueUsd": 25050.98,
+        "phantomHaircutUsd": 0,
+        "phantomHaircutBps": 0,
+        "jupiterPriceImpactBps": 5,
+        "statusTag": "PositiveSpread",
+        "routeLabels": [
+          "Scorch",
+          "Manifest",
+          "Deriverse",
+          "BisonFi"
+        ],
+        "note": null
+      },
+      {
+        "rank": 2,
+        "symbol": "WETH",
+        "name": "Wrapped Ether (Wormhole)",
+        "baseTokenMint": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
+        "poolAddress": "HktfL7iwGKT5QHjywQkcDnZXScoh811k7akrMZJkCcEF",
+        "poolName": "WETH / SOL",
+        "dex": "orca",
+        "spotPriceUsd": 1490.0717001873,
+        "poolReserveUsd": 3477553.05,
+        "h24VolumeUsd": 20315895.43,
+        "tokenProgramLabel": "SPL",
+        "decimals": 8,
+        "scaledUiAmountMultiplier": 1,
+        "transferFeeBps": 0,
+        "inAmountRaw": "1677771613",
+        "outAmountRaw": "24997251081",
+        "quoteStatus": "OK",
+        "spotValueUsd": 25000,
+        "executableValueUsd": 24997.25,
+        "phantomHaircutUsd": 2.75,
+        "phantomHaircutBps": 1,
+        "jupiterPriceImpactBps": 6,
+        "statusTag": "Liquid",
+        "routeLabels": [
+          "BisonFi",
+          "Scorch",
+          "Manifest",
+          "Deriverse"
+        ],
+        "note": null
+      },
+      {
+        "rank": 3,
+        "symbol": "Bitcoiner",
+        "name": "The Bitcoiner",
+        "baseTokenMint": "Avf9o5hYexXEhTvndBveTWhbECJuKBvbJnGk4SY7Ppc7",
+        "poolAddress": "2UDei3XbuDVsrkjMvrzukp1GhVS54MgRWyUBhaUZYcn8",
+        "poolName": "Bitcoiner / SOL",
+        "dex": "pumpswap",
+        "spotPriceUsd": 0.0001161674852,
+        "poolReserveUsd": 186860.76,
+        "h24VolumeUsd": 19792557.83,
+        "tokenProgramLabel": "SPL",
+        "decimals": 6,
+        "scaledUiAmountMultiplier": 1,
+        "transferFeeBps": 0,
+        "inAmountRaw": "215206518045600",
+        "outAmountRaw": null,
+        "quoteStatus": "NO_ROUTES",
+        "spotValueUsd": 25000,
+        "executableValueUsd": 0,
+        "phantomHaircutUsd": 25000,
+        "phantomHaircutBps": 10000,
+        "jupiterPriceImpactBps": null,
+        "statusTag": "Stranded",
+        "routeLabels": [],
+        "note": "HTTP 400: {\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}"
+      },
+      {
+        "rank": 4,
+        "symbol": "WBTC",
+        "name": "Wrapped BTC (Wormhole)",
+        "baseTokenMint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+        "poolAddress": "B5EwJVDuAauzUEEdwvbuXzbFFgEYnUqqS37TUM1c4PQA",
+        "poolName": "WBTC / SOL",
+        "dex": "orca",
+        "spotPriceUsd": 48124.5158392035,
+        "poolReserveUsd": 1308218.22,
+        "h24VolumeUsd": 11568055.94,
+        "tokenProgramLabel": "SPL",
+        "decimals": 8,
+        "scaledUiAmountMultiplier": 1,
+        "transferFeeBps": 0,
+        "inAmountRaw": "51948575",
+        "outAmountRaw": "24997055818",
+        "quoteStatus": "OK",
+        "spotValueUsd": 25000,
+        "executableValueUsd": 24997.06,
+        "phantomHaircutUsd": 2.94,
+        "phantomHaircutBps": 1,
+        "jupiterPriceImpactBps": 0,
+        "statusTag": "Liquid",
+        "routeLabels": [
+          "Whirlpool",
+          "BisonFi",
+          "Scorch",
+          "Manifest",
+          "Deriverse"
+        ],
+        "note": null
+      },
+      {
+        "rank": 5,
+        "symbol": "ACR",
+        "name": "American Crypto Reserve",
+        "baseTokenMint": "31F5ifBb1eYi6tbNtnvKjGBSsxW2avsm4dikwvz6odCz",
+        "poolAddress": "EpurMkE8ZAHU7hjpcw9LSJ2XdtwDe98LFwxakJ82K7zG",
+        "poolName": "ACR / SOL",
+        "dex": "pumpswap",
+        "spotPriceUsd": 0.00009423235589,
+        "poolReserveUsd": 140346.09,
+        "h24VolumeUsd": 10040144.78,
+        "tokenProgramLabel": "SPL",
+        "decimals": 6,
+        "scaledUiAmountMultiplier": 1,
+        "transferFeeBps": 0,
+        "inAmountRaw": "265301655295400",
+        "outAmountRaw": "18234711850",
+        "quoteStatus": "OK",
+        "spotValueUsd": 25000,
+        "executableValueUsd": 18234.71,
+        "phantomHaircutUsd": 6765.29,
+        "phantomHaircutBps": 2706,
+        "jupiterPriceImpactBps": 2667,
+        "statusTag": "Liquid",
+        "routeLabels": [
+          "Pump.fun Amm",
+          "Hadron",
+          "BisonFi"
+        ],
+        "note": null
+      },
+      {
+        "rank": 6,
+        "symbol": "AVA",
+        "name": "Ava AI",
+        "baseTokenMint": "DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump",
+        "poolAddress": "GjvW8JQSpKG5ogjyD3zozfaeJSShTajS5ZFrexT8L12k",
+        "poolName": "AVA / SOL",
+        "dex": "raydium",
+        "spotPriceUsd": 0.008893884887,
+        "poolReserveUsd": 1030561.83,
+        "h24VolumeUsd": 9979769.37,
+        "tokenProgramLabel": "SPL",
+        "decimals": 6,
+        "scaledUiAmountMultiplier": 1,
+        "transferFeeBps": 0,
+        "inAmountRaw": "2810920122942",
+        "outAmountRaw": "23792821132",
+        "quoteStatus": "OK",
+        "spotValueUsd": 25000,
+        "executableValueUsd": 23792.82,
+        "phantomHaircutUsd": 1207.18,
+        "phantomHaircutBps": 483,
+        "jupiterPriceImpactBps": 468,
+        "statusTag": "Liquid",
+        "routeLabels": [
+          "Raydium",
+          "BisonFi",
+          "Deriverse",
+          "BisonFi",
+          "Hadron"
+        ],
+        "note": null
+      },
+      {
+        "rank": 7,
+        "symbol": "Dog",
+        "name": "dogsolanatoken",
+        "baseTokenMint": "3PHABoNHKDFVQmjUAqVVCwX9LfNZ6oUcbyjyTt15AVCB",
+        "poolAddress": "4GUUFy42kTpB8cZHZ1K5pYSXAJRNK2xauMB2rDKzh7Ey",
+        "poolName": "Dog / SOL",
+        "dex": "pumpswap",
+        "spotPriceUsd": 0.0001023218891,
+        "poolReserveUsd": 182632.65,
+        "h24VolumeUsd": 5746383.78,
+        "tokenProgramLabel": "SPL",
+        "decimals": 6,
+        "scaledUiAmountMultiplier": 1,
+        "transferFeeBps": 0,
+        "inAmountRaw": "244326998063600",
+        "outAmountRaw": "19501844579",
+        "quoteStatus": "OK",
+        "spotValueUsd": 25000,
+        "executableValueUsd": 19501.84,
+        "phantomHaircutUsd": 5498.16,
+        "phantomHaircutBps": 2199,
+        "jupiterPriceImpactBps": 2187,
+        "statusTag": "Liquid",
+        "routeLabels": [
+          "Pump.fun Amm",
+          "Hadron",
+          "BisonFi"
+        ],
+        "note": null
+      },
+      {
+        "rank": 8,
+        "symbol": "RAY",
+        "name": "Raydium",
+        "baseTokenMint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+        "poolAddress": "2AXXcN6oN9bBT5owwmTH53C7QHUXvhLeu718Kqt8rvY2",
+        "poolName": "RAY / SOL 0.05%",
+        "dex": "raydium-clmm",
+        "spotPriceUsd": 1.240925577,
+        "poolReserveUsd": 1199383.19,
+        "h24VolumeUsd": 4932384.39,
+        "tokenProgramLabel": "SPL",
+        "decimals": 6,
+        "scaledUiAmountMultiplier": 1,
+        "transferFeeBps": 0,
+        "inAmountRaw": "20146252494",
+        "outAmountRaw": "24889373122",
+        "quoteStatus": "OK",
+        "spotValueUsd": 25000,
+        "executableValueUsd": 24889.37,
+        "phantomHaircutUsd": 110.63,
+        "phantomHaircutBps": 44,
+        "jupiterPriceImpactBps": 51,
+        "statusTag": "Liquid",
+        "routeLabels": [
+          "Raydium",
+          "Raydium",
+          "Raydium CLMM",
+          "BisonFi"
+        ],
+        "note": null
+      },
+      {
+        "rank": 9,
+        "symbol": "HYPE",
+        "name": "HYPE",
+        "baseTokenMint": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+        "poolAddress": "6oQ9wVex4mKZti2GsGCfD8FWTMMC9PLQkztRU5cd6MK8",
+        "poolName": "HYPE / SOL",
+        "dex": "meteora",
+        "spotPriceUsd": 62.6260423663,
+        "poolReserveUsd": 512743.08,
+        "h24VolumeUsd": 4280580.58,
+        "tokenProgramLabel": "SPL",
+        "decimals": 9,
+        "scaledUiAmountMultiplier": 1,
+        "transferFeeBps": 0,
+        "inAmountRaw": "399194952377",
+        "outAmountRaw": "24966776259",
+        "quoteStatus": "OK",
+        "spotValueUsd": 25000,
+        "executableValueUsd": 24966.78,
+        "phantomHaircutUsd": 33.22,
+        "phantomHaircutBps": 13,
+        "jupiterPriceImpactBps": 0,
+        "statusTag": "Liquid",
+        "routeLabels": [
+          "Scorch",
+          "Deriverse",
+          "BisonFi",
+          "Whirlpool",
+          "BisonFi"
+        ],
+        "note": null
+      },
+      {
+        "rank": 10,
+        "symbol": "ANT",
+        "name": "Anthropic - Backpack Securities",
+        "baseTokenMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+        "poolAddress": "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1",
+        "poolName": "ANT / USDC",
+        "dex": "raydium-clmm",
+        "spotPriceUsd": 123.2878715437,
+        "poolReserveUsd": 3148474.25,
+        "h24VolumeUsd": 3516225.69,
+        "tokenProgramLabel": "Token-2022",
+        "decimals": 6,
+        "scaledUiAmountMultiplier": 1,
+        "transferFeeBps": 0,
+        "inAmountRaw": "202777448",
+        "outAmountRaw": "24991524420",
+        "quoteStatus": "OK",
+        "spotValueUsd": 25000,
+        "executableValueUsd": 24991.52,
+        "phantomHaircutUsd": 8.48,
+        "phantomHaircutBps": 3,
+        "jupiterPriceImpactBps": 25,
+        "statusTag": "Liquid",
+        "routeLabels": [
+          "Meteora DLMM",
+          "Meteora DLMM",
+          "Archer"
+        ],
+        "note": null
+      }
+    ]
+  },
+  "rwaTruthMatrix": {
+    "sourceFile": "data/truth-registry-seed.json",
+    "seedSchemaVersion": "1.0.0",
+    "seedGeneratedAt": "2026-12-07T06:52:39.212Z",
+    "seedEpoch": "1107",
+    "seedSlot": "478491820",
+    "totalMints": 15,
+    "tierCounts": {
+      "Tier1Core": 6,
+      "Tier2Capped": 3,
+      "Cliff": 2,
+      "Unroutable": 4
+    },
+    "mints": [
+      {
+        "symbol": "syrupUSDC",
+        "name": "Syrup USDC",
+        "mint": "AvZZF1YaZDziPY2RCK4oJrRVrbN3mTD9NL24hPeaZeUj",
+        "issuer": "Maple",
+        "computedTier": "Tier1Core",
+        "expectedTier": "Tier1Core",
+        "tierMatchesExpected": true,
+        "spotPriceUsd": 1.1958066756,
+        "tokenProgramLabel": "SPL",
+        "decimals": 6,
+        "buy1k": {
+          "status": "OK",
+          "effectiveImpactBps": 8,
+          "label": "8 bps"
+        },
+        "buy10k": {
+          "status": "OK",
+          "effectiveImpactBps": 8,
+          "label": "8 bps"
+        },
+        "buy25k": {
+          "status": "OK",
+          "effectiveImpactBps": 8,
+          "label": "8 bps"
+        },
+        "buy100k": {
+          "status": "OK",
+          "effectiveImpactBps": 8,
+          "label": "8 bps"
+        },
+        "exit25k": {
+          "status": "OK",
+          "effectiveImpactBps": 3,
+          "label": "3 bps"
+        },
+        "token2022Flags": {
+          "transferFeeBps": 0,
+          "permanentDelegate": false,
+          "pausable": false,
+          "paused": false,
+          "defaultAccountStateFrozen": false,
+          "scaledUiAmountMultiplier": null,
+          "nonTransferable": false,
+          "transferHook": false,
+          "spoofRisk": false,
+          "summary": []
+        },
+        "classificationReason": "Passed $1k-$100k buy + $25k exit within <=250bps ceiling"
+      },
+      {
+        "symbol": "USDY",
+        "name": "Ondo US Dollar Yield",
+        "mint": "A1KLoBrKBde8Ty9qtNQUtq3C2ortoC3u7twggz7sEto6",
+        "issuer": "Ondo",
+        "computedTier": "Tier1Core",
+        "expectedTier": "Tier1Core",
+        "tierMatchesExpected": true,
+        "spotPriceUsd": 1.1500453771,
+        "tokenProgramLabel": "SPL",
+        "decimals": 6,
+        "buy1k": {
+          "status": "OK",
+          "effectiveImpactBps": 48,
+          "label": "48 bps"
+        },
+        "buy10k": {
+          "status": "OK",
+          "effectiveImpactBps": 48,
+          "label": "48 bps"
+        },
+        "buy25k": {
+          "status": "OK",
+          "effectiveImpactBps": 49,
+          "label": "49 bps"
+        },
+        "buy100k": {
+          "status": "OK",
+          "effectiveImpactBps": 52,
+          "label": "52 bps"
+        },
+        "exit25k": {
+          "status": "OK",
+          "effectiveImpactBps": 1,
+          "label": "1 bps"
+        },
+        "token2022Flags": {
+          "transferFeeBps": 0,
+          "permanentDelegate": false,
+          "pausable": false,
+          "paused": false,
+          "defaultAccountStateFrozen": false,
+          "scaledUiAmountMultiplier": null,
+          "nonTransferable": false,
+          "transferHook": false,
+          "spoofRisk": false,
+          "summary": []
+        },
+        "classificationReason": "Passed $1k-$100k buy + $25k exit within <=250bps ceiling"
+      },
+      {
+        "symbol": "TSLAx",
+        "name": "Tesla xStock",
+        "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+        "issuer": "xStocks",
+        "computedTier": "Tier1Core",
+        "expectedTier": "Tier1Core",
+        "tierMatchesExpected": true,
+        "spotPriceUsd": 410.6687759808,
+        "tokenProgramLabel": "Token-2022",
+        "decimals": 8,
+        "buy1k": {
+          "status": "OK",
+          "effectiveImpactBps": 0,
+          "label": "0 bps"
+        },
+        "buy10k": {
+          "status": "OK",
+          "effectiveImpactBps": 0,
+          "label": "0 bps"
+        },
+        "buy25k": {
+          "status": "OK",
+          "effectiveImpactBps": 0,
+          "label": "0 bps"
+        },
+        "buy100k": {
+          "status": "OK",
+          "effectiveImpactBps": 33,
+          "label": "33 bps"
+        },
+        "exit25k": {
+          "status": "OK",
+          "effectiveImpactBps": 57,
+          "label": "57 bps"
+        },
+        "token2022Flags": {
+          "transferFeeBps": 0,
+          "permanentDelegate": true,
+          "pausable": true,
+          "paused": false,
+          "defaultAccountStateFrozen": false,
+          "scaledUiAmountMultiplier": 1,
+          "nonTransferable": false,
+          "transferHook": false,
+          "spoofRisk": false,
+          "summary": [
+            "PermDelegate",
+            "Pausable",
+            "ScaledUI(1x)"
+          ]
+        },
+        "classificationReason": "Passed $1k-$100k buy + $25k exit within <=250bps ceiling"
+      },
+      {
+        "symbol": "SPYx",
+        "name": "SP500 xStock",
+        "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+        "issuer": "xStocks",
+        "computedTier": "Tier1Core",
+        "expectedTier": "Tier1Core",
+        "tierMatchesExpected": true,
+        "spotPriceUsd": 732.825583866,
+        "tokenProgramLabel": "Token-2022",
+        "decimals": 8,
+        "buy1k": {
+          "status": "OK",
+          "effectiveImpactBps": 5,
+          "label": "5 bps"
+        },
+        "buy10k": {
+          "status": "OK",
+          "effectiveImpactBps": 10,
+          "label": "10 bps"
+        },
+        "buy25k": {
+          "status": "OK",
+          "effectiveImpactBps": 19,
+          "label": "19 bps"
+        },
+        "buy100k": {
+          "status": "OK",
+          "effectiveImpactBps": 63,
+          "label": "63 bps"
+        },
+        "exit25k": {
+          "status": "OK",
+          "effectiveImpactBps": 119,
+          "label": "119 bps"
+        },
+        "token2022Flags": {
+          "transferFeeBps": 0,
+          "permanentDelegate": true,
+          "pausable": true,
+          "paused": false,
+          "defaultAccountStateFrozen": false,
+          "scaledUiAmountMultiplier": 1.007474126658766,
+          "nonTransferable": false,
+          "transferHook": false,
+          "spoofRisk": false,
+          "summary": [
+            "PermDelegate",
+            "Pausable",
+            "ScaledUI(1.0075x)"
+          ]
+        },
+        "classificationReason": "Passed $1k-$100k buy + $25k exit within <=250bps ceiling"
+      },
+      {
+        "symbol": "QQQx",
+        "name": "Nasdaq xStock",
+        "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+        "issuer": "xStocks",
+        "computedTier": "Tier1Core",
+        "expectedTier": "Tier1Core",
+        "tierMatchesExpected": true,
+        "spotPriceUsd": 654.842441859,
+        "tokenProgramLabel": "Token-2022",
+        "decimals": 8,
+        "buy1k": {
+          "status": "OK",
+          "effectiveImpactBps": 0,
+          "label": "0 bps"
+        },
+        "buy10k": {
+          "status": "OK",
+          "effectiveImpactBps": 0,
+          "label": "0 bps"
+        },
+        "buy25k": {
+          "status": "OK",
+          "effectiveImpactBps": 0,
+          "label": "0 bps"
+        },
+        "buy100k": {
+          "status": "OK",
+          "effectiveImpactBps": 64,
+          "label": "64 bps"
+        },
+        "exit25k": {
+          "status": "OK",
+          "effectiveImpactBps": 100,
+          "label": "100 bps"
+        },
+        "token2022Flags": {
+          "transferFeeBps": 0,
+          "permanentDelegate": true,
+          "pausable": true,
+          "paused": false,
+          "defaultAccountStateFrozen": false,
+          "scaledUiAmountMultiplier": 1.0034560758968376,
+          "nonTransferable": false,
+          "transferHook": false,
+          "spoofRisk": false,
+          "summary": [
+            "PermDelegate",
+            "Pausable",
+            "ScaledUI(1.0035x)"
+          ]
+        },
+        "classificationReason": "Passed $1k-$100k buy + $25k exit within <=250bps ceiling"
+      },
+      {
+        "symbol": "NVDAx",
+        "name": "NVIDIA xStock",
+        "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+        "issuer": "xStocks",
+        "computedTier": "Tier1Core",
+        "expectedTier": "Tier1Core",
+        "tierMatchesExpected": true,
+        "spotPriceUsd": 137.5684010751,
+        "tokenProgramLabel": "Token-2022",
+        "decimals": 8,
+        "buy1k": {
+          "status": "OK",
+          "effectiveImpactBps": 3,
+          "label": "3 bps"
+        },
+        "buy10k": {
+          "status": "OK",
+          "effectiveImpactBps": 7,
+          "label": "7 bps"
+        },
+        "buy25k": {
+          "status": "OK",
+          "effectiveImpactBps": 20,
+          "label": "20 bps"
+        },
+        "buy100k": {
+          "status": "OK",
+          "effectiveImpactBps": 120,
+          "label": "120 bps"
+        },
+        "exit25k": {
+          "status": "OK",
+          "effectiveImpactBps": 76,
+          "label": "76 bps"
+        },
+        "token2022Flags": {
+          "transferFeeBps": 0,
+          "permanentDelegate": true,
+          "pausable": true,
+          "paused": false,
+          "defaultAccountStateFrozen": false,
+          "scaledUiAmountMultiplier": 1.0028200945446666,
+          "nonTransferable": false,
+          "transferHook": false,
+          "spoofRisk": false,
+          "summary": [
+            "PermDelegate",
+            "Pausable",
+            "ScaledUI(1.0028x)"
+          ]
+        },
+        "classificationReason": "Passed $1k-$100k buy + $25k exit within <=250bps ceiling"
+      },
+      {
+        "symbol": "GLDx",
+        "name": "Gold xStock",
+        "mint": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re",
+        "issuer": "xStocks",
+        "computedTier": "Tier2Capped",
+        "expectedTier": "Tier2Capped",
+        "tierMatchesExpected": true,
+        "spotPriceUsd": 347.8534340426,
+        "tokenProgramLabel": "Token-2022",
+        "decimals": 8,
+        "buy1k": {
+          "status": "OK",
+          "effectiveImpactBps": 11,
+          "label": "11 bps"
+        },
+        "buy10k": {
+          "status": "OK",
+          "effectiveImpactBps": 31,
+          "label": "31 bps"
+        },
+        "buy25k": {
+          "status": "OK",
+          "effectiveImpactBps": 67,
+          "label": "67 bps"
+        },
+        "buy100k": {
+          "status": "OK",
+          "effectiveImpactBps": 242,
+          "label": "242 bps"
+        },
+        "exit25k": {
+          "status": "OK",
+          "effectiveImpactBps": 143,
+          "label": "143 bps"
+        },
+        "token2022Flags": {
+          "transferFeeBps": 0,
+          "permanentDelegate": true,
+          "pausable": true,
+          "paused": false,
+          "defaultAccountStateFrozen": false,
+          "scaledUiAmountMultiplier": 1,
+          "nonTransferable": false,
+          "transferHook": false,
+          "spoofRisk": false,
+          "summary": [
+            "PermDelegate",
+            "Pausable",
+            "ScaledUI(1x)"
+          ]
+        },
+        "classificationReason": "Passed through $100k buy + $25k exit; commodity cap $25000"
+      },
+      {
+        "symbol": "XAUT0",
+        "name": "Tether Gold",
+        "mint": "AymATz4TCL9sWNEEV9Kvyz45CHVhDZ6kUgjTJPzLpU9P",
+        "issuer": "Tether",
+        "computedTier": "Tier2Capped",
+        "expectedTier": "Tier2Capped",
+        "tierMatchesExpected": true,
+        "spotPriceUsd": 3745.5345104802,
+        "tokenProgramLabel": "SPL",
+        "decimals": 6,
+        "buy1k": {
+          "status": "OK",
+          "effectiveImpactBps": 10,
+          "label": "10 bps"
+        },
+        "buy10k": {
+          "status": "OK",
+          "effectiveImpactBps": 38,
+          "label": "38 bps"
+        },
+        "buy25k": {
+          "status": "OK",
+          "effectiveImpactBps": 92,
+          "label": "92 bps"
+        },
+        "buy100k": {
+          "status": "OK",
+          "effectiveImpactBps": 299,
+          "label": "299 bps"
+        },
+        "exit25k": {
+          "status": "OK",
+          "effectiveImpactBps": 135,
+          "label": "135 bps"
+        },
+        "token2022Flags": {
+          "transferFeeBps": 0,
+          "permanentDelegate": false,
+          "pausable": false,
+          "paused": false,
+          "defaultAccountStateFrozen": false,
+          "scaledUiAmountMultiplier": null,
+          "nonTransferable": false,
+          "transferHook": false,
+          "spoofRisk": false,
+          "summary": []
+        },
+        "classificationReason": "Passed $25k two-way; failed $100k buy (299bps) + commodity cap $25000"
+      },
+      {
+        "symbol": "PAXG",
+        "name": "PAX Gold",
+        "mint": "5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW",
+        "issuer": "Paxos",
+        "computedTier": "Tier2Capped",
+        "expectedTier": "Cliff",
+        "tierMatchesExpected": false,
+        "spotPriceUsd": 3748.7534785109,
+        "tokenProgramLabel": "Token-2022",
+        "decimals": 6,
+        "buy1k": {
+          "status": "OK",
+          "effectiveImpactBps": 9,
+          "label": "9 bps"
+        },
+        "buy10k": {
+          "status": "OK",
+          "effectiveImpactBps": 35,
+          "label": "35 bps"
+        },
+        "buy25k": {
+          "status": "OK",
+          "effectiveImpactBps": 78,
+          "label": "78 bps"
+        },
+        "buy100k": {
+          "status": "OK",
+          "effectiveImpactBps": 7732,
+          "label": "7732 bps"
+        },
+        "exit25k": {
+          "status": "OK",
+          "effectiveImpactBps": 156,
+          "label": "156 bps"
+        },
+        "token2022Flags": {
+          "transferFeeBps": 0,
+          "permanentDelegate": true,
+          "pausable": false,
+          "paused": false,
+          "defaultAccountStateFrozen": false,
+          "scaledUiAmountMultiplier": null,
+          "nonTransferable": false,
+          "transferHook": false,
+          "spoofRisk": false,
+          "summary": [
+            "TransferFee(0bps)",
+            "PermDelegate"
+          ]
+        },
+        "classificationReason": "Passed $25k two-way; failed $100k buy (OK, impact=7732bps)"
+      },
+      {
+        "symbol": "NVDAon",
+        "name": "NVIDIA (Ondo Tokenized Stock)",
+        "mint": "gEGtLTPNQ7jcg25zTetkbmF7teoDLcrfTnQfmn2ondo",
+        "issuer": "Ondo",
+        "computedTier": "Cliff",
+        "expectedTier": "Cliff",
+        "tierMatchesExpected": true,
+        "spotPriceUsd": 125.8631705581,
+        "tokenProgramLabel": "Token-2022",
+        "decimals": 9,
+        "buy1k": {
+          "status": "OK",
+          "effectiveImpactBps": 7477,
+          "label": "7477 bps"
+        },
+        "buy10k": {
+          "status": "SHORT_CIRCUITED",
+          "effectiveImpactBps": null,
+          "label": "SHORT_CIRC"
+        },
+        "buy25k": {
+          "status": "SHORT_CIRCUITED",
+          "effectiveImpactBps": null,
+          "label": "SHORT_CIRC"
+        },
+        "buy100k": {
+          "status": "SHORT_CIRCUITED",
+          "effectiveImpactBps": null,
+          "label": "SHORT_CIRC"
+        },
+        "exit25k": {
+          "status": "SHORT_CIRCUITED",
+          "effectiveImpactBps": null,
+          "label": "SHORT_CIRC"
+        },
+        "token2022Flags": {
+          "transferFeeBps": 0,
+          "permanentDelegate": false,
+          "pausable": true,
+          "paused": false,
+          "defaultAccountStateFrozen": false,
+          "scaledUiAmountMultiplier": 1.0028331738274692,
+          "nonTransferable": false,
+          "transferHook": false,
+          "spoofRisk": false,
+          "summary": [
+            "Pausable",
+            "ScaledUI(1.0028x)"
+          ]
+        },
+        "classificationReason": "Failed $10k buy (SHORT_CIRCUITED, impact=n/abps)"
+      },
+      {
+        "symbol": "SGOVon",
+        "name": "iShares 0-3 Month Treasury Bond ETF (Ondo Tokenized)",
+        "mint": "HjrN6ChZK2QRL6hMXayjGPLFvxhgjwKEy135VRjondo",
+        "issuer": "Ondo",
+        "computedTier": "Cliff",
+        "expectedTier": "Cliff",
+        "tierMatchesExpected": true,
+        "spotPriceUsd": 100.74,
+        "tokenProgramLabel": "Token-2022",
+        "decimals": 9,
+        "buy1k": {
+          "status": "OK",
+          "effectiveImpactBps": 9779,
+          "label": "9779 bps"
+        },
+        "buy10k": {
+          "status": "SHORT_CIRCUITED",
+          "effectiveImpactBps": null,
+          "label": "SHORT_CIRC"
+        },
+        "buy25k": {
+          "status": "SHORT_CIRCUITED",
+          "effectiveImpactBps": null,
+          "label": "SHORT_CIRC"
+        },
+        "buy100k": {
+          "status": "SHORT_CIRCUITED",
+          "effectiveImpactBps": null,
+          "label": "SHORT_CIRC"
+        },
+        "exit25k": {
+          "status": "SHORT_CIRCUITED",
+          "effectiveImpactBps": null,
+          "label": "SHORT_CIRC"
+        },
+        "token2022Flags": {
+          "transferFeeBps": 0,
+          "permanentDelegate": false,
+          "pausable": true,
+          "paused": false,
+          "defaultAccountStateFrozen": false,
+          "scaledUiAmountMultiplier": 1.0279479839285097,
+          "nonTransferable": false,
+          "transferHook": false,
+          "spoofRisk": false,
+          "summary": [
+            "Pausable",
+            "ScaledUI(1.0279x)"
+          ]
+        },
+        "classificationReason": "Failed $10k buy (SHORT_CIRCUITED, impact=n/abps)"
+      },
+      {
+        "symbol": "NVDA",
+        "name": "NVIDIA (Securitize)",
+        "mint": "6yqHep7MGiy3tTkQv54BkjiATGdVszWZCp36j1VPCsF3",
+        "issuer": "Securitize",
+        "computedTier": "Unroutable",
+        "expectedTier": "Unroutable",
+        "tierMatchesExpected": true,
+        "spotPriceUsd": 136.65,
+        "tokenProgramLabel": "Token-2022",
+        "decimals": 6,
+        "buy1k": {
+          "status": "SHORT_CIRCUITED",
+          "effectiveImpactBps": null,
+          "label": "SHORT_CIRC"
+        },
+        "buy10k": {
+          "status": "SHORT_CIRCUITED",
+          "effectiveImpactBps": null,
+          "label": "SHORT_CIRC"
+        },
+        "buy25k": {
+          "status": "SHORT_CIRCUITED",
+          "effectiveImpactBps": null,
+          "label": "SHORT_CIRC"
+        },
+        "buy100k": {
+          "status": "SHORT_CIRCUITED",
+          "effectiveImpactBps": null,
+          "label": "SHORT_CIRC"
+        },
+        "exit25k": {
+          "status": "SHORT_CIRCUITED",
+          "effectiveImpactBps": null,
+          "label": "SHORT_CIRC"
+        },
+        "token2022Flags": {
+          "transferFeeBps": 0,
+          "permanentDelegate": true,
+          "pausable": true,
+          "paused": false,
+          "defaultAccountStateFrozen": true,
+          "scaledUiAmountMultiplier": 1,
+          "nonTransferable": false,
+          "transferHook": false,
+          "spoofRisk": false,
+          "summary": [
+            "PermDelegate",
+            "Pausable",
+            "DefaultFrozen",
+            "ScaledUI(1x)"
+          ]
+        },
+        "classificationReason": "Token-2022 DefaultAccountState is Frozen"
+      },
+      {
+        "symbol": "USTB",
+        "name": "Superstate Short Duration US Government Securities Fund",
+        "mint": "CCz3SGVziFeLYk2xfEstkiqJfYkjaSWb2GCABYsVcjo2",
+        "issuer": "Superstate",
+        "computedTier": "Unroutable",
+        "expectedTier": "Unroutable",
+        "tierMatchesExpected": true,
+        "spotPriceUsd": null,
+        "tokenProgramLabel": "Token-2022",
+        "decimals": 6,
+        "buy1k": {
+          "status": "SHORT_CIRCUITED",
+          "effectiveImpactBps": null,
+          "label": "SHORT_CIRC"
+        },
+        "buy10k": {
+          "status": "SHORT_CIRCUITED",
+          "effectiveImpactBps": null,
+          "label": "SHORT_CIRC"
+        },
+        "buy25k": {
+          "status": "SHORT_CIRCUITED",
+          "effectiveImpactBps": null,
+          "label": "SHORT_CIRC"
+        },
+        "buy100k": {
+          "status": "SHORT_CIRCUITED",
+          "effectiveImpactBps": null,
+          "label": "SHORT_CIRC"
+        },
+        "exit25k": {
+          "status": "SHORT_CIRCUITED",
+          "effectiveImpactBps": null,
+          "label": "SHORT_CIRC"
+        },
+        "token2022Flags": {
+          "transferFeeBps": 0,
+          "permanentDelegate": true,
+          "pausable": false,
+          "paused": false,
+          "defaultAccountStateFrozen": true,
+          "scaledUiAmountMultiplier": 1,
+          "nonTransferable": false,
+          "transferHook": false,
+          "spoofRisk": false,
+          "summary": [
+            "PermDelegate",
+            "DefaultFrozen",
+            "ScaledUI(1x)"
+          ]
+        },
+        "classificationReason": "Token-2022 DefaultAccountState is Frozen"
+      },
+      {
+        "symbol": "OUSG",
+        "name": "Ondo Short-Term US Government Bond Fund",
+        "mint": "i7u4r16TcsJTgq1kAG8opmVZyVnAKBwLKu6ZPMwzxNc",
+        "issuer": "Ondo",
+        "computedTier": "Unroutable",
+        "expectedTier": "Unroutable",
+        "tierMatchesExpected": true,
+        "spotPriceUsd": null,
+        "tokenProgramLabel": "SPL",
+        "decimals": 6,
+        "buy1k": {
+          "status": "NO_ROUTES",
+          "effectiveImpactBps": null,
+          "label": "NO_ROUTES"
+        },
+        "buy10k": {
+          "status": "SHORT_CIRCUITED",
+          "effectiveImpactBps": null,
+          "label": "SHORT_CIRC"
+        },
+        "buy25k": {
+          "status": "SHORT_CIRCUITED",
+          "effectiveImpactBps": null,
+          "label": "SHORT_CIRC"
+        },
+        "buy100k": {
+          "status": "SHORT_CIRCUITED",
+          "effectiveImpactBps": null,
+          "label": "SHORT_CIRC"
+        },
+        "exit25k": {
+          "status": "SHORT_CIRCUITED",
+          "effectiveImpactBps": null,
+          "label": "SHORT_CIRC"
+        },
+        "token2022Flags": {
+          "transferFeeBps": 0,
+          "permanentDelegate": false,
+          "pausable": false,
+          "paused": false,
+          "defaultAccountStateFrozen": false,
+          "scaledUiAmountMultiplier": null,
+          "nonTransferable": false,
+          "transferHook": false,
+          "spoofRisk": false,
+          "summary": []
+        },
+        "classificationReason": "NO_ROUTES at $1,000 buy probe"
+      },
+      {
+        "symbol": "USTBC",
+        "name": "USTBC (Unverified Spoof Risk)",
+        "mint": "FctjQE1QqqbQvshpEsEWK1DKVwrTMfmJjjZFwa3npump",
+        "issuer": "Unverified",
+        "computedTier": "Unroutable",
+        "expectedTier": "Unroutable",
+        "tierMatchesExpected": true,
+        "spotPriceUsd": null,
+        "tokenProgramLabel": "Token-2022",
+        "decimals": 6,
+        "buy1k": {
+          "status": "SHORT_CIRCUITED",
+          "effectiveImpactBps": null,
+          "label": "SHORT_CIRC"
+        },
+        "buy10k": {
+          "status": "SHORT_CIRCUITED",
+          "effectiveImpactBps": null,
+          "label": "SHORT_CIRC"
+        },
+        "buy25k": {
+          "status": "SHORT_CIRCUITED",
+          "effectiveImpactBps": null,
+          "label": "SHORT_CIRC"
+        },
+        "buy100k": {
+          "status": "SHORT_CIRCUITED",
+          "effectiveImpactBps": null,
+          "label": "SHORT_CIRC"
+        },
+        "exit25k": {
+          "status": "SHORT_CIRCUITED",
+          "effectiveImpactBps": null,
+          "label": "SHORT_CIRC"
+        },
+        "token2022Flags": {
+          "transferFeeBps": 0,
+          "permanentDelegate": false,
+          "pausable": false,
+          "paused": false,
+          "defaultAccountStateFrozen": false,
+          "scaledUiAmountMultiplier": null,
+          "nonTransferable": false,
+          "transferHook": false,
+          "spoofRisk": true,
+          "summary": [
+            "SpoofRisk"
+          ]
+        },
+        "classificationReason": "Spoof Risk flagged on unverified mint"
+      }
+    ]
+  }
+}
